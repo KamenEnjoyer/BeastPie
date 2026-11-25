@@ -1075,6 +1075,7 @@ GameObject:
   - component: {fileID: 1542147006}
   - component: {fileID: 1542147007}
   - component: {fileID: 1542147008}
+  - component: {fileID: 1542147009}
   m_Layer: 0
   m_Name: SpawnManager
   m_TagString: Untagged
@@ -1166,6 +1167,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObstacleGeneration
   obstaclesTilemap: {fileID: 431990963}
   obstaclesParent: {fileID: 1971862874}
+--- !u!114 &1542147009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542147001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a251eecef0420b64ebd4bd424058824c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DualGridTilemap
+  placeholderTilemap: {fileID: 1570764745}
+  displayTilemap: {fileID: 1624162601}
+  grassPlaceholderTile: {fileID: 11400000, guid: 40cdbb2db3d90c64da18a687d6488108, type: 2}
+  dirtPlaceholderTile: {fileID: 11400000, guid: b0f58f9a4d8548f4d9a4bc10d7f4a5ce, type: 2}
+  tiles:
+  - {fileID: 11400000, guid: 01190529927c6d64eb07373c0bd8d6a4, type: 2}
+  - {fileID: 11400000, guid: d82f9912bbd15444890cecd0d9809615, type: 2}
+  - {fileID: 11400000, guid: 824675a29e0c53e479e930a9d73199d0, type: 2}
+  - {fileID: 11400000, guid: bed6bb102b452944ea91cf9e8052db72, type: 2}
+  - {fileID: 11400000, guid: d2d868612a176d440a8b57af06a8b44d, type: 2}
+  - {fileID: 11400000, guid: 55eae85b4b59e254fa05d4c38adf3efe, type: 2}
+  - {fileID: 11400000, guid: 40cdbb2db3d90c64da18a687d6488108, type: 2}
+  - {fileID: 11400000, guid: fda8be81ca4d5a349b4970bd8efc3bec, type: 2}
+  - {fileID: 11400000, guid: b971158a3ec7d084dae353e6a1611e3c, type: 2}
+  - {fileID: 11400000, guid: e255a5aeb2ff9a043a3bec60860b3579, type: 2}
+  - {fileID: 11400000, guid: 6b167c9d7a0d4c94ca9e5620749c2c8e, type: 2}
+  - {fileID: 11400000, guid: d6e87f5f30a5be842b038d836300aa58, type: 2}
+  - {fileID: 11400000, guid: b0f58f9a4d8548f4d9a4bc10d7f4a5ce, type: 2}
+  - {fileID: 11400000, guid: d219c9322af36a544aa45ff624bb702f, type: 2}
+  - {fileID: 11400000, guid: f8865699ff3553546ba03303b0a72853, type: 2}
+  - {fileID: 11400000, guid: cca346c2c7087274c8a68c96e02dde64, type: 2}
 --- !u!1 &1565410785
 GameObject:
   m_ObjectHideFlags: 0
@@ -1624,7 +1658,7 @@ Transform:
   m_GameObject: {fileID: 1624162600}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

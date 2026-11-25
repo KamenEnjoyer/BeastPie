@@ -113,7 +113,7 @@ public class ZoneClustersGeneration : MonoBehaviour
 
         if (clusterRuleTiles == null || clusterRuleTiles.Length == 0) return;
 
-        foreach (var entry in clusterRuleTiles)
+        /*foreach (var entry in clusterRuleTiles)
         {
             int clusterCount = Random.Range(entry.minClusterCount, entry.maxClusterCount + 1);
             if (clusterCount <= 0) continue;
@@ -122,7 +122,9 @@ public class ZoneClustersGeneration : MonoBehaviour
                 GenerateOneCluster(entry.tile, entry.minClusterRadius, entry.maxClusterRadius, clusterTilemap);
             }
             clusterTilemap.RefreshAllTiles();
-        }
+        }*/
+        GenerateOneCluster(ZoneDualGridTilemap.Instance.grassPlaceholderTile, 1, 3, clusterTilemap);
+        ZoneDualGridTilemap.Instance.RefreshDisplayTilemap();
     }
 
     public void GenerateOneCluster(TileBase tile, int minClusterRadius, int maxClusterRadius, Tilemap tilemap)
@@ -159,7 +161,8 @@ public class ZoneClustersGeneration : MonoBehaviour
 
                 if (distance <= localRadius)
                 {
-                    tilemap.SetTile(new Vector3Int(x, y, 0), tile);
+                    ZoneDualGridTilemap.Instance.SetCell(new Vector3Int(x, y, 0), tile as Tile);
+                    //tilemap.SetTile(new Vector3Int(x, y, 0), tile);
                 }
             }
         }
