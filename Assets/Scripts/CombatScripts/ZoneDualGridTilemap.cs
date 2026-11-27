@@ -2,14 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using static TileType;
-
-public enum TileType
-{
-    None,
-    Grass,
-    Dirt
-}
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class ZoneDualGridTilemap : MonoBehaviour
 {
@@ -20,75 +13,47 @@ public class ZoneDualGridTilemap : MonoBehaviour
         new Vector3Int(1, 1, 0)
     };
 
-    protected static Dictionary<Tuple<TileType, TileType, TileType, TileType>, TileBase> neighbourTupleToTile;
+    protected static Dictionary<Tuple<bool, bool, bool, bool>, List<TileBase>> neighbourTupleToTile;
 
-    // Provide references to each tilemap in the inspector
-    public Tilemap placeholderTilemap;
-    public Tilemap displayTilemap;
+    private Tilemap tilemapToPlace;
+    private Tilemap tilemapBase;
 
-    // Provide the dirt and grass placeholder tiles in the inspector
-    public TileBase grassPlaceholderTile;
-    public TileBase dirtPlaceholderTile;
-
-    // Provide the 16 tiles in the inspector
-    public List<TileBase> tiles;
-
-    public static ZoneDualGridTilemap Instance;
-    private void Awake()
+    // The tiles on the display tilemap will recalculate themselves based on the placeholder tilemap
+    public void RefreshDisplayTilemap(List<ZoneBackgroundTiles.TileSet> tiles, Tilemap tilemapBase)
     {
-        Instance = this;
-    }
-
-    public void Setup()
-    {
-        // This dictionary stores the "rules", each 4-neighbour configuration corresponds to a tile
-        // |_1_|_2_|
-        // |_3_|_4_|
+        tilemapToPlace = gameObject.GetComponent<Tilemap>(); //Возможно, присвоить класс объекту
+        this.tilemapBase = tilemapBase;
+        Debug.Log("Generating neighbourTupleToTile for zone: " + tiles.Count); //15
         neighbourTupleToTile = new() {
-            {new (Grass, Grass, Grass, Grass), tiles[6]},
-            {new (Dirt, Dirt, Dirt, Grass), tiles[13]}, // OUTER_BOTTOM_RIGHT
-            {new (Dirt, Dirt, Grass, Dirt), tiles[0]}, // OUTER_BOTTOM_LEFT
-            {new (Dirt, Grass, Dirt, Dirt), tiles[8]}, // OUTER_TOP_RIGHT
-            {new (Grass, Dirt, Dirt, Dirt), tiles[15]}, // OUTER_TOP_LEFT
-            {new (Dirt, Grass, Dirt, Grass), tiles[1]}, // EDGE_RIGHT
-            {new (Grass, Dirt, Grass, Dirt), tiles[11]}, // EDGE_LEFT
-            {new (Dirt, Dirt, Grass, Grass), tiles[3]}, // EDGE_BOTTOM
-            {new (Grass, Grass, Dirt, Dirt), tiles[9]}, // EDGE_TOP
-            {new (Dirt, Grass, Grass, Grass), tiles[5]}, // INNER_BOTTOM_RIGHT
-            {new (Grass, Dirt, Grass, Grass), tiles[2]}, // INNER_BOTTOM_LEFT
-            {new (Grass, Grass, Dirt, Grass), tiles[10]}, // INNER_TOP_RIGHT
-            {new (Grass, Grass, Grass, Dirt), tiles[7]}, // INNER_TOP_LEFT
-            {new (Dirt, Grass, Grass, Dirt), tiles[14]}, // DUAL_UP_RIGHT
-            {new (Grass, Dirt, Dirt, Grass), tiles[4]}, // DUAL_DOWN_RIGHT
-            {new (Dirt, Dirt, Dirt, Dirt), tiles[12]},
+            {new (true, true, true, true), tiles[6].tilesRange},
+            {new (false, false, false, true), tiles[12].tilesRange}, // OUTER_BOTTOM_RIGHT
+            {new (false, false, true, false), tiles[0].tilesRange}, // OUTER_BOTTOM_LEFT
+            {new (false, true, false, false), tiles[8].tilesRange}, // OUTER_TOP_RIGHT
+            {new (true, false, false, false), tiles[14].tilesRange}, // OUTER_TOP_LEFT
+            {new (false, true, false, true), tiles[1].tilesRange}, // EDGE_RIGHT
+            {new (true, false, true, false), tiles[11].tilesRange}, // EDGE_LEFT
+            {new (false, false, true, true), tiles[3].tilesRange}, // EDGE_BOTTOM
+            {new (true, true, false, false), tiles[9].tilesRange}, // EDGE_TOP
+            {new (false, true, true, true), tiles[5].tilesRange}, // INNER_BOTTOM_RIGHT
+            {new (true, false, true, true), tiles[2].tilesRange}, // INNER_BOTTOM_LEFT
+            {new (true, true, false, true), tiles[10].tilesRange}, // INNER_TOP_RIGHT
+            {new (true, true, true, false), tiles[7].tilesRange}, // INNER_TOP_LEFT
+            {new (false, true, true, false), tiles[13].tilesRange}, // DUAL_UP_RIGHT
+            {new (true, false, false, true), tiles[4].tilesRange}, // DUAL_DOWN_RIGHT
+            {new (false, false, false, false), null},
+            //{new (false, false, false, false), tiles[12]}, //OLD
         };
-    }
 
-    public void SetCell(Vector3Int coords, Tile tile)
-    {
-        placeholderTilemap.SetTile(coords, tile);
-        setDisplayTile(coords);
-    }
+        Vector3Int minCell = ZoneGeneration.Instance.GetCellBounds()[0];
+        Vector3Int maxCell = ZoneGeneration.Instance.GetCellBounds()[1];
 
-    private TileType getPlaceholderTileTypeAt(Vector3Int coords)
-    {
-        if (placeholderTilemap.GetTile(coords) == grassPlaceholderTile)
-            return Grass;
-        else
-            return Dirt;
-    }
-
-    protected TileBase calculateDisplayTile(Vector3Int coords)
-    {
-        // 4 neighbours
-        TileType topRight = getPlaceholderTileTypeAt(coords - NEIGHBOURS[0]);
-        TileType topLeft = getPlaceholderTileTypeAt(coords - NEIGHBOURS[1]);
-        TileType botRight = getPlaceholderTileTypeAt(coords - NEIGHBOURS[2]);
-        TileType botLeft = getPlaceholderTileTypeAt(coords - NEIGHBOURS[3]);
-
-        Tuple<TileType, TileType, TileType, TileType> neighbourTuple = new(topLeft, topRight, botLeft, botRight);
-
-        return neighbourTupleToTile[neighbourTuple];
+        for (int i = minCell.x; i < maxCell.x; i++)
+        {
+            for (int j = minCell.y; j < maxCell.y; j++)
+            {
+                setDisplayTile(new Vector3Int(i, j, 0));
+            }
+        }
     }
 
     protected void setDisplayTile(Vector3Int pos)
@@ -96,19 +61,29 @@ public class ZoneDualGridTilemap : MonoBehaviour
         for (int i = 0; i < NEIGHBOURS.Length; i++)
         {
             Vector3Int newPos = pos + NEIGHBOURS[i];
-            displayTilemap.SetTile(newPos, calculateDisplayTile(newPos));
+            tilemapToPlace.SetTile(newPos, calculateDisplayTile(newPos));
         }
     }
 
-    // The tiles on the display tilemap will recalculate themselves based on the placeholder tilemap
-    public void RefreshDisplayTilemap()
+    protected TileBase calculateDisplayTile(Vector3Int coords)
     {
-        for (int i = -50; i < 50; i++)
-        {
-            for (int j = -50; j < 50; j++)
-            {
-                setDisplayTile(new Vector3Int(i, j, 0));
-            }
-        }
+        // 4 neighbours
+        bool topRight = getPlaceholderTileTypeAt(coords - NEIGHBOURS[0]);
+        bool topLeft = getPlaceholderTileTypeAt(coords - NEIGHBOURS[1]);
+        bool botRight = getPlaceholderTileTypeAt(coords - NEIGHBOURS[2]);
+        bool botLeft = getPlaceholderTileTypeAt(coords - NEIGHBOURS[3]);
+
+        Tuple<bool, bool, bool, bool> neighbourTuple = new(topLeft, topRight, botLeft, botRight);
+
+        var possibleTiles = neighbourTupleToTile[neighbourTuple];
+        if (possibleTiles != null)
+            return possibleTiles[UnityEngine.Random.Range(0, possibleTiles.Count)];
+        else return null;
+    }
+
+    private bool getPlaceholderTileTypeAt(Vector3Int coords)
+    {
+        if (tilemapBase.GetTile(coords)) return true;
+        else return false;
     }
 }

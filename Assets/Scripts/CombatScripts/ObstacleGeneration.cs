@@ -18,7 +18,7 @@ public class ObstacleGeneration : MonoBehaviour
 
     public void GenerateObstacles(ObstacleType[] obstacleTypes, int count)
     {
-        float totalWeight = 0;
+        /*float totalWeight = 0;
         for (int i = 0; i < obstacleTypes.Length; i++)
         {
             totalWeight += obstacleTypes[i].spawnWeight;
@@ -50,7 +50,7 @@ public class ObstacleGeneration : MonoBehaviour
                     Debug.LogWarning($"Failed to generate object {type.prefab.name}.");
                 }
             }
-        }
+        }*/
         /*
         int clusteredCount = Random.Range(0, count + 1);
         int objectCount = count - clusteredCount;
@@ -105,8 +105,8 @@ public class ObstacleGeneration : MonoBehaviour
 
         HashSet<Vector3Int> occupiedCells = new();
 
-        Vector3Int minCell = ZoneClustersGeneration.Instance.GetCellBounds()[0];
-        Vector3Int maxCell = ZoneClustersGeneration.Instance.GetCellBounds()[1];
+        Vector3Int minCell = ZoneGeneration.Instance.GetCellBounds()[0];
+        Vector3Int maxCell = ZoneGeneration.Instance.GetCellBounds()[1];
         int x = Random.Range(
             minCell.x,
             maxCell.x - footprint.x + 2

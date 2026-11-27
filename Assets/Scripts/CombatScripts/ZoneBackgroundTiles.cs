@@ -7,9 +7,16 @@ using UnityEngine.Tilemaps;
 public class ZoneBackgroundTiles : ScriptableObject
 {
     [Serializable]
+    public struct TileSet
+    {
+        public List<TileBase> tilesRange;
+    }
+
+    [Serializable]
     public struct TileEntry
     {
-        public TileBase tile;
+        [SerializeField]
+        public List<TileSet> tilesSet;
 
         [SerializeField] public int minClusterCount;
         [SerializeField] public int maxClusterCount;
@@ -29,5 +36,5 @@ public class ZoneBackgroundTiles : ScriptableObject
     }
 
     public List<TileBaseEntry> baseTiles;
-    public TileEntry[] clusterRuleTiles;
+    public List<TileEntry> clusterRuleTiles;
 }

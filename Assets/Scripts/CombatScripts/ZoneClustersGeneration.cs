@@ -2,22 +2,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class ZoneClustersGeneration : MonoBehaviour
 {
-    [SerializeField] private Tilemap backgroundTilemap;
-    [SerializeField] private Tilemap clusterTilemap;
-
-    [Min(0)]
-    [SerializeField] private int padding = 2;
+    [SerializeField] private Transform tipemapParent;
 
     [Min(0.01f)]
     [SerializeField] private float boundaryNoiseScale = 0.15f;
-
-    private Camera targetCamera;
-
-    private Vector3Int minCell;
-    private Vector3Int maxCell;
 
     public static ZoneClustersGeneration Instance;
     private void Awake()
@@ -25,110 +17,50 @@ public class ZoneClustersGeneration : MonoBehaviour
         Instance = this;
     }
 
-    public void GetVisibleCellBounds()
+    public void GenerateBackClusters(List<ZoneBackgroundTiles.TileEntry> clusterRuleTiles)
     {
-        targetCamera = Camera.main;
-        float distance = Vector3.Dot(
-            backgroundTilemap.transform.position - targetCamera.transform.position,
-            targetCamera.transform.forward
-        );
+        if (clusterRuleTiles == null || clusterRuleTiles.Count == 0) return;
 
-        Vector3 bottomLeft = targetCamera.ViewportToWorldPoint(
-            new Vector3(0f, 0f, distance)
-        );
+        GameObject tilemapBase = new GameObject("BackgroundTilemapClustersBase");
+        tilemapBase.transform.SetParent(tipemapParent, false);
+        tilemapBase.AddComponent<Tilemap>();
+        tilemapBase.AddComponent<TilemapRenderer>();
+        tilemapBase.GetComponent<TilemapRenderer>().sortingOrder = 1;
+        tilemapBase.GetComponent<TilemapRenderer>().sortingLayerName = "Background";
 
-        Vector3 topRight = targetCamera.ViewportToWorldPoint(
-            new Vector3(1f, 1f, distance)
-        );
-
-        minCell = backgroundTilemap.WorldToCell(bottomLeft);
-        maxCell = backgroundTilemap.WorldToCell(topRight);
-
-        minCell.x -= padding;
-        minCell.y -= padding;
-
-        maxCell.x += padding;
-        maxCell.y += padding;
-    }
-
-    public Vector3Int[] GetCellBounds()
-    {
-        return new Vector3Int[] {minCell, maxCell};
-    }
-
-
-    public void GenerateBackground(ZoneBackgroundTiles tilesSet)
-    {
-        if (tilesSet.baseTiles == null || tilesSet.baseTiles.Count == 0)
-        {
-            Debug.LogError("Base Tiles are not assigned.", this);
-            return;
-        }
-
-        GenerateBase(tilesSet.baseTiles);
-        GenerateClusters(tilesSet.clusterRuleTiles);
-    }
-
-    private void GenerateBase(List<ZoneBackgroundTiles.TileBaseEntry> baseTiles)
-    {
-        backgroundTilemap.ClearAllTiles();
-
-        float totalWeight = 0;
-        for (int i = 0; i < baseTiles.Count; i++)
-        {
-            totalWeight += baseTiles[i].spawnWeight;
-        }
-
-        for (int x = minCell.x; x <= maxCell.x; x++)
-        {
-            for (int y = minCell.y; y <= maxCell.y; y++)
-            {
-                backgroundTilemap.SetTile(
-                    new Vector3Int(x, y, 0),
-                    ChooseTile(baseTiles, totalWeight)
-                );
-            }
-        }
-
-        backgroundTilemap.RefreshAllTiles();
-    }
-
-    private TileBase ChooseTile(List<ZoneBackgroundTiles.TileBaseEntry> candidates, float totalWeight)
-    {
-        float roll = Random.value * totalWeight;
-
-        foreach (var entry in candidates)
-        {
-            roll -= entry.spawnWeight;
-
-            if (roll <= 0f) return entry.tile;
-        }
-
-        return candidates[candidates.Count - 1].tile;
-    }
-
-    private void GenerateClusters(ZoneBackgroundTiles.TileEntry[] clusterRuleTiles)
-    {
-        clusterTilemap.ClearAllTiles();
-
-        if (clusterRuleTiles == null || clusterRuleTiles.Length == 0) return;
-
-        /*foreach (var entry in clusterRuleTiles)
+        foreach (var entry in clusterRuleTiles)
         {
             int clusterCount = Random.Range(entry.minClusterCount, entry.maxClusterCount + 1);
             if (clusterCount <= 0) continue;
+
+            GameObject tilemapToPlace = new GameObject("BackgroundTilemap" + clusterRuleTiles.IndexOf(entry));
+            tilemapToPlace.transform.SetParent(tipemapParent, false);
+            tilemapToPlace.AddComponent<Tilemap>();
+            tilemapToPlace.AddComponent<TilemapRenderer>();
+            tilemapToPlace.GetComponent<TilemapRenderer>().sortingOrder = clusterRuleTiles.IndexOf(entry) + 2;
+            tilemapToPlace.GetComponent<TilemapRenderer>().sortingLayerName = "Background";
+            tilemapToPlace.AddComponent<ZoneDualGridTilemap>();
+            tilemapToPlace.GetComponent<Transform>().position = new Vector3(1, 1, 0);
+
             for (int i = 0; i < clusterCount; i++)
             {
-                GenerateOneCluster(entry.tile, entry.minClusterRadius, entry.maxClusterRadius, clusterTilemap);
+                GenerateOneCluster(entry.tilesSet[0].tilesRange[0], 
+                                   entry.minClusterRadius, 
+                                   entry.maxClusterRadius,
+                                   tilemapBase.GetComponent<Tilemap>());
             }
-            clusterTilemap.RefreshAllTiles();
-        }*/
-        GenerateOneCluster(ZoneDualGridTilemap.Instance.grassPlaceholderTile, 1, 3, clusterTilemap);
-        ZoneDualGridTilemap.Instance.RefreshDisplayTilemap();
+            Debug.Log("Generating tilesSets for zone: " + entry.tilesSet.Count); //15
+            tilemapToPlace.GetComponent<ZoneDualGridTilemap>().RefreshDisplayTilemap(entry.tilesSet, tilemapBase.GetComponent<Tilemap>());
+
+            tilemapBase.GetComponent<Tilemap>().ClearAllTiles();
+        }
     }
 
     public void GenerateOneCluster(TileBase tile, int minClusterRadius, int maxClusterRadius, Tilemap tilemap)
     {
+        Vector3Int minCell = ZoneGeneration.Instance.GetCellBounds()[0];
+        Vector3Int maxCell = ZoneGeneration.Instance.GetCellBounds()[1];
+
         int centerX = Random.Range(minCell.x, maxCell.x + 1);
         int centerY = Random.Range(minCell.y, maxCell.y + 1);
 
@@ -161,8 +93,7 @@ public class ZoneClustersGeneration : MonoBehaviour
 
                 if (distance <= localRadius)
                 {
-                    ZoneDualGridTilemap.Instance.SetCell(new Vector3Int(x, y, 0), tile as Tile);
-                    //tilemap.SetTile(new Vector3Int(x, y, 0), tile);
+                    tilemap.SetTile(new Vector3Int(x, y, 0), tile);
                 }
             }
         }
