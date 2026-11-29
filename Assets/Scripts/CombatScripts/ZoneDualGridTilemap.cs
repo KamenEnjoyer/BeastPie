@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class ZoneDualGridTilemap : MonoBehaviour
 {
@@ -18,12 +17,15 @@ public class ZoneDualGridTilemap : MonoBehaviour
     private Tilemap tilemapToPlace;
     private Tilemap tilemapBase;
 
+    private TileBase baseTile;
+
     // The tiles on the display tilemap will recalculate themselves based on the placeholder tilemap
     public void RefreshDisplayTilemap(List<ZoneBackgroundTiles.TileSet> tiles, Tilemap tilemapBase)
     {
         tilemapToPlace = gameObject.GetComponent<Tilemap>(); //Возможно, присвоить класс объекту
         this.tilemapBase = tilemapBase;
-        Debug.Log("Generating neighbourTupleToTile for zone: " + tiles.Count); //15
+        baseTile = tiles[0].tilesRange[0];
+
         neighbourTupleToTile = new() {
             {new (true, true, true, true), tiles[6].tilesRange},
             {new (false, false, false, true), tiles[12].tilesRange}, // OUTER_BOTTOM_RIGHT
@@ -41,7 +43,6 @@ public class ZoneDualGridTilemap : MonoBehaviour
             {new (false, true, true, false), tiles[13].tilesRange}, // DUAL_UP_RIGHT
             {new (true, false, false, true), tiles[4].tilesRange}, // DUAL_DOWN_RIGHT
             {new (false, false, false, false), null},
-            //{new (false, false, false, false), tiles[12]}, //OLD
         };
 
         Vector3Int minCell = ZoneGeneration.Instance.GetCellBounds()[0];
@@ -83,7 +84,7 @@ public class ZoneDualGridTilemap : MonoBehaviour
 
     private bool getPlaceholderTileTypeAt(Vector3Int coords)
     {
-        if (tilemapBase.GetTile(coords)) return true;
+        if (tilemapBase.GetTile(coords) == baseTile) return true;
         else return false;
     }
 }

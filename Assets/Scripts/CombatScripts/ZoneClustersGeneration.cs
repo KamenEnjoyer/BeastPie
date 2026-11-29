@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -28,6 +27,7 @@ public class ZoneClustersGeneration : MonoBehaviour
         tilemapBase.GetComponent<TilemapRenderer>().sortingOrder = 1;
         tilemapBase.GetComponent<TilemapRenderer>().sortingLayerName = "Background";
 
+        List<GameObject> tilemapToPlaceList = new List<GameObject>();
         foreach (var entry in clusterRuleTiles)
         {
             int clusterCount = Random.Range(entry.minClusterCount, entry.maxClusterCount + 1);
@@ -49,11 +49,16 @@ public class ZoneClustersGeneration : MonoBehaviour
                                    entry.maxClusterRadius,
                                    tilemapBase.GetComponent<Tilemap>());
             }
-            Debug.Log("Generating tilesSets for zone: " + entry.tilesSet.Count); //15
-            tilemapToPlace.GetComponent<ZoneDualGridTilemap>().RefreshDisplayTilemap(entry.tilesSet, tilemapBase.GetComponent<Tilemap>());
-
-            tilemapBase.GetComponent<Tilemap>().ClearAllTiles();
+            tilemapToPlaceList.Add(tilemapToPlace);
         }
+        foreach (var entry in clusterRuleTiles)
+        {
+            tilemapToPlaceList[clusterRuleTiles.IndexOf(entry)].GetComponent<ZoneDualGridTilemap>()
+                .RefreshDisplayTilemap(entry.tilesSet, tilemapBase.GetComponent<Tilemap>());
+
+        }
+
+        tilemapBase.GetComponent<Tilemap>().ClearAllTiles();
     }
 
     public void GenerateOneCluster(TileBase tile, int minClusterRadius, int maxClusterRadius, Tilemap tilemap)
