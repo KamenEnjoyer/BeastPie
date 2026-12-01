@@ -56,101 +56,36 @@ MonoBehaviour:
   clusterRuleTiles:
   - tilesSet:
     - tilesRange:
-      - {fileID: 11400000, guid: 7100df614c0fb16429a62ef12e9e7828, type: 2}
-      - {fileID: 11400000, guid: 7348ca1cf063ce248bc922709e4d7cb7, type: 2}
-      - {fileID: 11400000, guid: 5b1350d2c2f34b240924c4594a84ef31, type: 2}
+      - {fileID: 11400000, guid: dd6f6584c02ee0f41944b863270cf7d3, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: aad9a35560f949a43ac52f3e36ee5642, type: 2}
-      - {fileID: 11400000, guid: 4e875f5ca22bfed4eb6a99354890f127, type: 2}
-      - {fileID: 11400000, guid: c90a0e7a332526548abffa72db39e3c4, type: 2}
+      - {fileID: 11400000, guid: d5179d820baecd543a36f8d64372de08, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: f44579850cd099a41b74557cedd638be, type: 2}
-      - {fileID: 11400000, guid: 0a797b34463515b4c9aba6f61950001f, type: 2}
-      - {fileID: 11400000, guid: 47976634a4b9cfe4081af3d21d1edbee, type: 2}
+      - {fileID: 11400000, guid: 2355b3f0a055da84886397d3e217e5c6, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: da198af9cc7c76e48b8f934a14b75c89, type: 2}
-      - {fileID: 11400000, guid: e0c6b5728788bad4ca03ad1cf41e4795, type: 2}
-      - {fileID: 11400000, guid: e532a1da445cb514eb8e74179b92eef4, type: 2}
+      - {fileID: 11400000, guid: 34cf6b892d8fd5c43a18d6bc75baecfa, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: f59dd5f2bc9c3db4fae74ac5afdfe8b4, type: 2}
-      - {fileID: 11400000, guid: 29b19767a91b91f469c72c8005321fb8, type: 2}
-      - {fileID: 11400000, guid: fbd5a31effcd615499bc7038850a6281, type: 2}
+      - {fileID: 11400000, guid: 199d83ec8e27c424da824fb59765e768, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: acb33d590ea607d49800e7fd741cdc60, type: 2}
-      - {fileID: 11400000, guid: fcb9418225d88e54c94cd2d9e42c0801, type: 2}
-      - {fileID: 11400000, guid: 4b4609836d8900547ae8914409924901, type: 2}
+      - {fileID: 11400000, guid: 9f0f0e2c1ad38ea4abaa2383a9a5548d, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: bddef6e71855c2f409326d1defeac045, type: 2}
-      - {fileID: 11400000, guid: 140fa224014100946a110135f6fab80c, type: 2}
-      - {fileID: 11400000, guid: abe53cf25b39b0b4da64d34aaefb7832, type: 2}
+      - {fileID: 11400000, guid: 55b2b8a0ae3beee45838dff18d51846f, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: a9faf1019c5517141aa18614d34efa18, type: 2}
-      - {fileID: 11400000, guid: 8dd00346046960342aecba2330ddcb41, type: 2}
-      - {fileID: 11400000, guid: ebbef601504ead649895d20548f94789, type: 2}
+      - {fileID: 11400000, guid: 3c9024276be35c04a8e3f234e21c4d5c, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: d6f5c27c6f917494a9bb1847f372fe5e, type: 2}
-      - {fileID: 11400000, guid: be6e957ad4ed5b94a8cd2feaa81fc819, type: 2}
-      - {fileID: 11400000, guid: f4fb87c5174a1694bb378d14e91ce26b, type: 2}
+      - {fileID: 11400000, guid: 5e59a1d210d6f5b498f528f733bd38c8, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: 868986e16ff800241be34120b879b477, type: 2}
-      - {fileID: 11400000, guid: e25b05a16fb6bfc4183638b031c21fe7, type: 2}
-      - {fileID: 11400000, guid: 3f3232e32003f154e8b73d9f2553b543, type: 2}
+      - {fileID: 11400000, guid: 5a9ccb03ea34e0f4e865d193e10291d6, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: 55fbd7d6963edcf4b9a98726ee041701, type: 2}
-      - {fileID: 11400000, guid: 9184edd4292127246871627e64d9ca43, type: 2}
-      - {fileID: 11400000, guid: d5c4f482e4784b54a92498dbf2e50cb5, type: 2}
+      - {fileID: 11400000, guid: b07a32a5c6f3d0546a7ba3eda6ba04c8, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: 45dc846621507204083451fbea29fd77, type: 2}
-      - {fileID: 11400000, guid: 507e7656f5d007d4d86f2ad17db25860, type: 2}
-      - {fileID: 11400000, guid: 163416fc4d70ade4990f86a6c9780136, type: 2}
+      - {fileID: 11400000, guid: 5762b8b1c7bf552489f8d9ff43de6343, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: 6de2e1fdeef4a124b9bea9a40007572a, type: 2}
-      - {fileID: 11400000, guid: a1528faf3e687db42898fe3d41639c08, type: 2}
-      - {fileID: 11400000, guid: d3dcaf8fab4be0042910ecd0a166611d, type: 2}
+      - {fileID: 11400000, guid: 79f537f5ba4586a46bf34106adf719a7, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: 61b45b30dafa2d843817b5fcfc996e9d, type: 2}
-      - {fileID: 11400000, guid: 4d4fe563b31bc8442bc98d23bcbf3faf, type: 2}
-      - {fileID: 11400000, guid: 10d753b7991c14540847c22a67f959e6, type: 2}
+      - {fileID: 11400000, guid: da988af559db0984eb5dcb935fe6d2d2, type: 2}
     - tilesRange:
-      - {fileID: 11400000, guid: c576c59fbcb5bd64f9afccb3918b76dc, type: 2}
-      - {fileID: 11400000, guid: 46aabda952bcf8e4b91fd0d5f65c36ad, type: 2}
-      - {fileID: 11400000, guid: da6c973bb31ecf8499ce04ed26ccb9ca, type: 2}
-    minClusterCount: -1
-    maxClusterCount: 3
-    minClusterRadius: 1
-    maxClusterRadius: 2
-  - tilesSet:
-    - tilesRange:
-      - {fileID: 11400000, guid: bd6b6db402b3d2d4081df5df33dcfc0f, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 8f63a388bfc09eb4d9b5964c5b0fb5c7, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: eb85bc409e6c9af4db216d6b8b21ab2e, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 1f88118f8019d4e4698858d5dea2b190, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 21687f69d447a6d48b0878e115eba0d9, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: ac47b38d32eda0d4fb69affc7568c3da, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: a11d0465ff56e0941b08ddabe50976e5, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 05ef4f7322688aa43a5cdc27cbe1241f, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 5302b9f73c8317f4b9eae1940d5c659b, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: c30430af1d192f8468d3a5f7f7e7557f, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: a055c3917a6c1f942b1cbdc8e12f5770, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 387dc64f5ddd327428e10ddd6186bd3a, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 00ef7c4384b736340bf698597cae5e28, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: 194195718c87285428a181e76f199a70, type: 2}
-    - tilesRange:
-      - {fileID: 11400000, guid: a1ade8b8158971f4ead37ec6ddac8b4f, type: 2}
-    minClusterCount: 1
-    maxClusterCount: 4
-    minClusterRadius: 1
-    maxClusterRadius: 3
+      - {fileID: 11400000, guid: 7677b40b07102fe448768ce260fc4803, type: 2}
+    minClusterCount: 2
+    maxClusterCount: 6
+    minClusterRadius: 2
+    maxClusterRadius: 6

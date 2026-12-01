@@ -1,14 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using static UnityEngine.EventSystems.EventTrigger;
 
 public class ZoneClustersGeneration : MonoBehaviour
 {
     [SerializeField] private Transform tipemapParent;
-
-    [Min(0.01f)]
-    [SerializeField] private float boundaryNoiseScale = 0.15f;
 
     public static ZoneClustersGeneration Instance;
     private void Awake()
@@ -27,7 +23,7 @@ public class ZoneClustersGeneration : MonoBehaviour
         tilemapBase.GetComponent<TilemapRenderer>().sortingOrder = 1;
         tilemapBase.GetComponent<TilemapRenderer>().sortingLayerName = "Background";
 
-        List<GameObject> tilemapToPlaceList = new List<GameObject>();
+        Dictionary<GameObject, ZoneBackgroundTiles.TileEntry> tilemapToPlaceList = new Dictionary<GameObject, ZoneBackgroundTiles.TileEntry>();
         foreach (var entry in clusterRuleTiles)
         {
             int clusterCount = Random.Range(entry.minClusterCount, entry.maxClusterCount + 1);
@@ -44,25 +40,28 @@ public class ZoneClustersGeneration : MonoBehaviour
 
             for (int i = 0; i < clusterCount; i++)
             {
-                GenerateOneCluster(entry.tilesSet[0].tilesRange[0], 
+                GeneratePerlinCluster(entry.tilesSet[0].tilesRange[0], 
                                    entry.minClusterRadius, 
                                    entry.maxClusterRadius,
                                    tilemapBase.GetComponent<Tilemap>());
             }
-            tilemapToPlaceList.Add(tilemapToPlace);
+            tilemapToPlaceList.Add(tilemapToPlace, entry);
         }
-        foreach (var entry in clusterRuleTiles)
+        foreach (var tilemapAndEntry in tilemapToPlaceList)
         {
-            tilemapToPlaceList[clusterRuleTiles.IndexOf(entry)].GetComponent<ZoneDualGridTilemap>()
-                .RefreshDisplayTilemap(entry.tilesSet, tilemapBase.GetComponent<Tilemap>());
-
+            tilemapAndEntry.Key.GetComponent<ZoneDualGridTilemap>()
+                .RefreshDisplayTilemap(tilemapAndEntry.Value.tilesSet, tilemapBase.GetComponent<Tilemap>());
         }
 
         tilemapBase.GetComponent<Tilemap>().ClearAllTiles();
     }
 
-    public void GenerateOneCluster(TileBase tile, int minClusterRadius, int maxClusterRadius, Tilemap tilemap)
+    public void GeneratePerlinCluster(TileBase tile, int minClusterRadius, int maxClusterRadius, Tilemap tilemap)
     {
+        float minRadiusCoef = 0.7f;
+        float maxRadiusCoef = 1.15f;
+        float boundaryNoiseScale = 0.15f;
+
         Vector3Int minCell = ZoneGeneration.Instance.GetCellBounds()[0];
         Vector3Int maxCell = ZoneGeneration.Instance.GetCellBounds()[1];
 
@@ -74,7 +73,7 @@ public class ZoneClustersGeneration : MonoBehaviour
         float offsetX = Random.Range(0f, 1000f);
         float offsetY = Random.Range(0f, 1000f);
 
-        int extent = Mathf.CeilToInt(radius * 1.2f);
+        int extent = Mathf.CeilToInt(radius * maxRadiusCoef);
 
         for (int x = centerX - extent; x <= centerX + extent; x++)
         {
@@ -94,7 +93,7 @@ public class ZoneClustersGeneration : MonoBehaviour
                     (y + offsetY) * boundaryNoiseScale
                 );
 
-                float localRadius = radius * Mathf.Lerp(0.65f, 1.2f, noise);
+                float localRadius = radius * Mathf.Lerp(minRadiusCoef, maxRadiusCoef, noise);
 
                 if (distance <= localRadius)
                 {

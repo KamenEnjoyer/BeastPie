@@ -7,7 +7,7 @@ public class ZoneGeneration : MonoBehaviour
     public Tilemap backgroundTilemap;
 
     [Min(0)]
-    [SerializeField] private int padding = 2;
+    [SerializeField] private int padding = 1;
 
     private Camera targetCamera;
 
@@ -28,8 +28,6 @@ public class ZoneGeneration : MonoBehaviour
         GenerateBackground(tilesSet.baseTiles);
 
         ZoneClustersGeneration.Instance?.GenerateBackClusters(tilesSet.clusterRuleTiles);
-
-        //GenerateBackClusters(tilesSet.clusterRuleTiles);
     }
 
     public void GetVisibleCellBounds()
