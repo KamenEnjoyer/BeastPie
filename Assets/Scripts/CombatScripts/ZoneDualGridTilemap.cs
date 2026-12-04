@@ -12,7 +12,7 @@ public class ZoneDualGridTilemap : MonoBehaviour
         new Vector3Int(1, 1, 0)
     };
 
-    protected static Dictionary<Tuple<bool, bool, bool, bool>, List<TileBase>> neighbourTupleToTile;
+    protected static Dictionary<Tuple<bool, bool, bool, bool>, TileBase> neighbourTupleToTile;
 
     private Tilemap tilemapToPlace;
     private Tilemap tilemapBase;
@@ -20,28 +20,28 @@ public class ZoneDualGridTilemap : MonoBehaviour
     private TileBase baseTile;
 
     // The tiles on the display tilemap will recalculate themselves based on the placeholder tilemap
-    public void RefreshDisplayTilemap(List<ZoneBackgroundTiles.TileSet> tiles, Tilemap tilemapBase)
+    public void RefreshDisplayTilemap(List<TileBase> tilesSample, Tilemap tilemapBase)
     {
         tilemapToPlace = gameObject.GetComponent<Tilemap>(); //Возможно, присвоить класс объекту
         this.tilemapBase = tilemapBase;
-        baseTile = tiles[0].tilesRange[0];
+        baseTile = tilesSample[0];
 
         neighbourTupleToTile = new() {
-            {new (true, true, true, true), tiles[6].tilesRange},
-            {new (false, false, false, true), tiles[12].tilesRange}, // OUTER_BOTTOM_RIGHT
-            {new (false, false, true, false), tiles[0].tilesRange}, // OUTER_BOTTOM_LEFT
-            {new (false, true, false, false), tiles[8].tilesRange}, // OUTER_TOP_RIGHT
-            {new (true, false, false, false), tiles[14].tilesRange}, // OUTER_TOP_LEFT
-            {new (false, true, false, true), tiles[1].tilesRange}, // EDGE_RIGHT
-            {new (true, false, true, false), tiles[11].tilesRange}, // EDGE_LEFT
-            {new (false, false, true, true), tiles[3].tilesRange}, // EDGE_BOTTOM
-            {new (true, true, false, false), tiles[9].tilesRange}, // EDGE_TOP
-            {new (false, true, true, true), tiles[5].tilesRange}, // INNER_BOTTOM_RIGHT
-            {new (true, false, true, true), tiles[2].tilesRange}, // INNER_BOTTOM_LEFT
-            {new (true, true, false, true), tiles[10].tilesRange}, // INNER_TOP_RIGHT
-            {new (true, true, true, false), tiles[7].tilesRange}, // INNER_TOP_LEFT
-            {new (false, true, true, false), tiles[13].tilesRange}, // DUAL_UP_RIGHT
-            {new (true, false, false, true), tiles[4].tilesRange}, // DUAL_DOWN_RIGHT
+            {new (true, true, true, true), tilesSample[6]},
+            {new (false, false, false, true), tilesSample[12]}, // OUTER_BOTTOM_RIGHT
+            {new (false, false, true, false), tilesSample[0]}, // OUTER_BOTTOM_LEFT
+            {new (false, true, false, false), tilesSample[8]}, // OUTER_TOP_RIGHT
+            {new (true, false, false, false), tilesSample[14]}, // OUTER_TOP_LEFT
+            {new (false, true, false, true), tilesSample[1]}, // EDGE_RIGHT
+            {new (true, false, true, false), tilesSample[11]}, // EDGE_LEFT
+            {new (false, false, true, true), tilesSample[3]}, // EDGE_BOTTOM
+            {new (true, true, false, false), tilesSample[9]}, // EDGE_TOP
+            {new (false, true, true, true), tilesSample[5]}, // INNER_BOTTOM_RIGHT
+            {new (true, false, true, true), tilesSample[2]}, // INNER_BOTTOM_LEFT
+            {new (true, true, false, true), tilesSample[10]}, // INNER_TOP_RIGHT
+            {new (true, true, true, false), tilesSample[7]}, // INNER_TOP_LEFT
+            {new (false, true, true, false), tilesSample[13]}, // DUAL_UP_RIGHT
+            {new (true, false, false, true), tilesSample[4]}, // DUAL_DOWN_RIGHT
             {new (false, false, false, false), null},
         };
 
@@ -76,9 +76,9 @@ public class ZoneDualGridTilemap : MonoBehaviour
 
         Tuple<bool, bool, bool, bool> neighbourTuple = new(topLeft, topRight, botLeft, botRight);
 
-        var possibleTiles = neighbourTupleToTile[neighbourTuple];
-        if (possibleTiles != null)
-            return possibleTiles[UnityEngine.Random.Range(0, possibleTiles.Count)];
+        var possibleTile = neighbourTupleToTile[neighbourTuple];
+        if (possibleTile != null)
+            return possibleTile;
         else return null;
     }
 

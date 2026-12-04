@@ -7,27 +7,6 @@ using UnityEngine.Tilemaps;
 public class ZoneBackgroundTiles : ScriptableObject
 {
     [Serializable]
-    public struct TileSet
-    {
-        public List<TileBase> tilesRange;
-    }
-
-    [Serializable]
-    public struct TileEntry
-    {
-        [SerializeField]
-        public List<TileSet> tilesSet;
-
-        [SerializeField] public int minClusterCount;
-        [SerializeField] public int maxClusterCount;
-
-        [Min(1)]
-        [SerializeField] public int minClusterRadius;
-        [Min(1)]
-        [SerializeField] public int maxClusterRadius;
-    }
-
-    [Serializable]
     public struct TileBaseEntry
     {
         public TileBase tile;
@@ -35,6 +14,29 @@ public class ZoneBackgroundTiles : ScriptableObject
         public float spawnWeight;
     }
 
+    [Serializable]
+    public struct SpriteSet
+    {
+        public List<Sprite> clusterSprites;
+
+        [Header("Cluster settings")]
+        public int minClusterCount;
+        public int maxClusterCount;
+
+        [Min(1)]
+        public int minClusterRadius;
+        [Min(1)]
+        public int maxClusterRadius;
+
+        [Header("Fill settings")]
+        public float fillSpacing;
+        [Min(0f)]
+        public float minScale;
+        [Min(0f)]
+        public float maxScale;
+        public float allowedOverlap;
+    }
+
     public List<TileBaseEntry> baseTiles;
-    public List<TileEntry> clusterRuleTiles;
+    public List<SpriteSet> spriteSets;
 }

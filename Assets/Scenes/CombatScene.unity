@@ -1195,6 +1195,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZoneBackgroundGenerator
   tipemapParent: {fileID: 796622481}
+  tilesSample:
+  - {fileID: 11400000, guid: dd6f6584c02ee0f41944b863270cf7d3, type: 2}
+  - {fileID: 11400000, guid: d5179d820baecd543a36f8d64372de08, type: 2}
+  - {fileID: 11400000, guid: 2355b3f0a055da84886397d3e217e5c6, type: 2}
+  - {fileID: 11400000, guid: 34cf6b892d8fd5c43a18d6bc75baecfa, type: 2}
+  - {fileID: 11400000, guid: 199d83ec8e27c424da824fb59765e768, type: 2}
+  - {fileID: 11400000, guid: 9f0f0e2c1ad38ea4abaa2383a9a5548d, type: 2}
+  - {fileID: 11400000, guid: 55b2b8a0ae3beee45838dff18d51846f, type: 2}
+  - {fileID: 11400000, guid: 3c9024276be35c04a8e3f234e21c4d5c, type: 2}
+  - {fileID: 11400000, guid: 5e59a1d210d6f5b498f528f733bd38c8, type: 2}
+  - {fileID: 11400000, guid: 5a9ccb03ea34e0f4e865d193e10291d6, type: 2}
+  - {fileID: 11400000, guid: b07a32a5c6f3d0546a7ba3eda6ba04c8, type: 2}
+  - {fileID: 11400000, guid: 5762b8b1c7bf552489f8d9ff43de6343, type: 2}
+  - {fileID: 11400000, guid: 79f537f5ba4586a46bf34106adf719a7, type: 2}
+  - {fileID: 11400000, guid: da988af559db0984eb5dcb935fe6d2d2, type: 2}
+  - {fileID: 11400000, guid: 7677b40b07102fe448768ce260fc4803, type: 2}
 --- !u!114 &1542147008
 MonoBehaviour:
   m_ObjectHideFlags: 0

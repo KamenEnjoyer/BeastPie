@@ -1,9 +1,9 @@
+
 #if UNITY_EDITOR
 
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -12,26 +12,17 @@ using UnityEngine.Tilemaps;
 public class ZoneBackgroundTilesEditor : Editor
 {
     private DefaultAsset baseTilesFolder;
-    private DefaultAsset clusterTilesFolder;
-
-    private static readonly Regex suffixRegex =
-        new Regex(@"_(\d+)$");
+    private Texture2D spriteSourceTexture;
 
     private void OnEnable()
     {
         string assetPath = AssetDatabase.GetAssetPath(target);
         string parentFolder = Path.GetDirectoryName(assetPath);
 
-        // Base folder
         string baseFolderPath = parentFolder + "/Base";
 
         baseTilesFolder = AssetDatabase.LoadAssetAtPath<DefaultAsset>(
             baseFolderPath
-        );
-
-        // Cluster folder defaults to the asset's own folder.
-        clusterTilesFolder = AssetDatabase.LoadAssetAtPath<DefaultAsset>(
-            parentFolder
         );
     }
 
@@ -43,7 +34,7 @@ public class ZoneBackgroundTilesEditor : Editor
         DrawBaseTilesGenerator();
 
         EditorGUILayout.Space(15);
-        DrawTileEntryGenerator();
+        DrawSpriteSetGenerator();
     }
 
     // ==========================================
@@ -109,147 +100,119 @@ public class ZoneBackgroundTilesEditor : Editor
 
         serializedObject.Update();
 
-        Debug.Log($"Added {tiles.Count} tiles to baseTiles.", data);
+        Debug.Log(
+            $"Added {tiles.Count} tiles to baseTiles.",
+            data
+        );
     }
 
     // ==========================================
-    // TILE ENTRY GENERATOR
+    // SPRITE SET GENERATOR
     // ==========================================
 
-    private void DrawTileEntryGenerator()
+    private void DrawSpriteSetGenerator()
     {
         EditorGUILayout.LabelField(
-            "Tile Entry Generator",
+            "Sprite Set Generator",
             EditorStyles.boldLabel
         );
 
-        clusterTilesFolder = (DefaultAsset)EditorGUILayout.ObjectField(
-            "Source Folder",
-            clusterTilesFolder,
-            typeof(DefaultAsset),
+        spriteSourceTexture = (Texture2D)EditorGUILayout.ObjectField(
+            "Source Texture",
+            spriteSourceTexture,
+            typeof(Texture2D),
             false
         );
 
-        if (GUILayout.Button("Generate Tile Entry"))
+        EditorGUILayout.HelpBox(
+            "Select a sliced Sprite Texture. All sprites " +
+            "inside the texture will be added to a new SpriteSet.",
+            MessageType.Info
+        );
+
+        GUI.enabled = spriteSourceTexture != null;
+
+        if (GUILayout.Button("Generate Sprite Set"))
         {
-            GenerateTileEntry();
+            GenerateSpriteSet();
         }
+
+        GUI.enabled = true;
     }
 
-    private void GenerateTileEntry()
+    private void GenerateSpriteSet()
     {
-        if (!TryGetFolderPath(clusterTilesFolder, out string folderPath))
+        if (spriteSourceTexture == null)
             return;
 
-        string[] guids = AssetDatabase.FindAssets(
-            "t:TileBase",
-            new[] { folderPath }
-        );
+        string texturePath =
+            AssetDatabase.GetAssetPath(spriteSourceTexture);
 
-        var groups = new Dictionary<string, List<TileBase>>();
+        Object[] assets =
+            AssetDatabase.LoadAllAssetsAtPath(texturePath);
 
-        foreach (string guid in guids)
+        var sprites = new List<Sprite>();
+
+        foreach (Object asset in assets)
         {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-
-            TileBase tile = AssetDatabase.LoadAssetAtPath<TileBase>(path);
-
-            if (tile == null)
-                continue;
-
-            Match match = suffixRegex.Match(tile.name);
-
-            if (!match.Success)
-                continue;
-
-            string suffix = match.Groups[1].Value;
-
-            if (!groups.ContainsKey(suffix))
-                groups[suffix] = new List<TileBase>();
-
-            groups[suffix].Add(tile);
+            if (asset is Sprite sprite)
+                sprites.Add(sprite);
         }
 
-        if (groups.Count == 0)
+        if (sprites.Count == 0)
         {
             Debug.LogWarning(
-                "No TileBase assets with numeric suffixes were found.",
+                "No sliced sprites found in the selected texture.",
                 target
             );
+
             return;
         }
 
-        var sortedGroups = groups
-            .OrderBy(g => int.Parse(g.Key))
-            .ThenBy(g => g.Key)
+        sprites = sprites
+            .OrderBy(sprite => sprite.name)
             .ToList();
 
-        foreach (var group in sortedGroups)
+        ZoneBackgroundTiles data =
+            (ZoneBackgroundTiles)target;
+
+        Undo.RecordObject(data, "Generate Sprite Set");
+
+        if (data.spriteSets == null)
         {
-            group.Value.Sort(
-                (a, b) => string.Compare(
-                    a.name,
-                    b.name,
-                    System.StringComparison.Ordinal
-                )
-            );
+            data.spriteSets =
+                new List<ZoneBackgroundTiles.SpriteSet>();
         }
 
-        SerializedObject so = new SerializedObject(target);
-        so.Update();
-
-        SerializedProperty entries =
-            so.FindProperty("clusterRuleTiles");
-
-        Undo.RecordObject(target, "Generate Tile Entry");
-
-        int newIndex = entries.arraySize;
-
-        entries.InsertArrayElementAtIndex(newIndex);
-
-        SerializedProperty newEntry =
-            entries.GetArrayElementAtIndex(newIndex);
-
-        newEntry.FindPropertyRelative("minClusterCount").intValue = 0;
-        newEntry.FindPropertyRelative("maxClusterCount").intValue = 2;
-        newEntry.FindPropertyRelative("minClusterRadius").intValue = 1;
-        newEntry.FindPropertyRelative("maxClusterRadius").intValue = 2;
-
-        SerializedProperty tileSets =
-            newEntry.FindPropertyRelative("tilesSet");
-
-        tileSets.ClearArray();
-
-        for (int i = 0; i < sortedGroups.Count; i++)
+        var newSet = new ZoneBackgroundTiles.SpriteSet
         {
-            tileSets.InsertArrayElementAtIndex(i);
+            clusterSprites = sprites,
 
-            SerializedProperty tileRange =
-                tileSets.GetArrayElementAtIndex(i)
-                    .FindPropertyRelative("tilesRange");
+            minClusterCount = -1,
+            maxClusterCount = 3,
 
-            List<TileBase> tiles = sortedGroups[i].Value;
+            minClusterRadius = 1,
+            maxClusterRadius = 3,
 
-            tileRange.arraySize = tiles.Count;
+            fillSpacing = 0.05f,
 
-            for (int j = 0; j < tiles.Count; j++)
-            {
-                tileRange.GetArrayElementAtIndex(j)
-                    .objectReferenceValue = tiles[j];
-            }
-        }
+            minScale = 1f,
+            maxScale = 1f,
 
-        so.ApplyModifiedProperties();
+            allowedOverlap = 0.05f
+        };
 
-        EditorUtility.SetDirty(target);
+        data.spriteSets.Add(newSet);
+
+        EditorUtility.SetDirty(data);
         AssetDatabase.SaveAssets();
 
-        Debug.Log(
-            $"TileEntry generated. Groups: {sortedGroups.Count}",
-            target
-        );
-
         serializedObject.Update();
+
+        Debug.Log(
+            $"SpriteSet generated. Sprites added: {sprites.Count}",
+            data
+        );
     }
 
     // ==========================================
@@ -264,7 +227,10 @@ public class ZoneBackgroundTilesEditor : Editor
 
         if (folder == null)
         {
-            Debug.LogWarning("Select a folder containing TileBase assets.");
+            Debug.LogWarning(
+                "Select a folder containing TileBase assets."
+            );
+
             return false;
         }
 
