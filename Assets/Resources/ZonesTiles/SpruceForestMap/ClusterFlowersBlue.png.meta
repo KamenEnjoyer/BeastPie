@@ -1,0 +1,2481 @@
+fileFormatVersion: 2
+guid: 184f045c73b578649b4e52cb499a24f7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5577888816383105308
+    second: ClusterFlowersBlue_0
+  - first:
+      213: -2232753555276492157
+    second: ClusterFlowersBlue_1
+  - first:
+      213: -8126614740770524415
+    second: ClusterFlowersBlue_2
+  - first:
+      213: 5417771487514871605
+    second: ClusterFlowersBlue_3
+  - first:
+      213: -7367611577990843597
+    second: ClusterFlowersBlue_4
+  - first:
+      213: -2312895439760820528
+    second: ClusterFlowersBlue_5
+  - first:
+      213: 3730192704937092479
+    second: ClusterFlowersBlue_6
+  - first:
+      213: -367070135468684846
+    second: ClusterFlowersBlue_7
+  - first:
+      213: -7660145935897984926
+    second: ClusterFlowersBlue_8
+  - first:
+      213: 8926830065928661279
+    second: ClusterFlowersBlue_9
+  - first:
+      213: -8716356168597561047
+    second: ClusterFlowersBlue_10
+  - first:
+      213: 2174041139689119343
+    second: ClusterFlowersBlue_11
+  - first:
+      213: -5969772909338690843
+    second: ClusterFlowersBlue_12
+  - first:
+      213: -238122869639720096
+    second: ClusterFlowersBlue_13
+  - first:
+      213: -7245637062746011716
+    second: ClusterFlowersBlue_14
+  - first:
+      213: -1901586920994715092
+    second: ClusterFlowersBlue_15
+  - first:
+      213: -2295391470527174774
+    second: ClusterFlowersBlue_16
+  - first:
+      213: 7399213784807215765
+    second: ClusterFlowersBlue_17
+  - first:
+      213: -5120150263065470446
+    second: ClusterFlowersBlue_18
+  - first:
+      213: 6260017071621362297
+    second: ClusterFlowersBlue_19
+  - first:
+      213: -2204867671088332661
+    second: ClusterFlowersBlue_20
+  - first:
+      213: -4004182730990767171
+    second: ClusterFlowersBlue_21
+  - first:
+      213: 7314682138776722568
+    second: ClusterFlowersBlue_22
+  - first:
+      213: -1564148130434301242
+    second: ClusterFlowersBlue_23
+  - first:
+      213: -5774460681643684630
+    second: ClusterFlowersBlue_24
+  - first:
+      213: -267676262857988013
+    second: ClusterFlowersBlue_25
+  - first:
+      213: 8322710365925965262
+    second: ClusterFlowersBlue_26
+  - first:
+      213: -8300041225579945027
+    second: ClusterFlowersBlue_27
+  - first:
+      213: 3689670834278128684
+    second: ClusterFlowersBlue_28
+  - first:
+      213: -4891261021984332310
+    second: ClusterFlowersBlue_29
+  - first:
+      213: 497935134821690648
+    second: ClusterFlowersBlue_30
+  - first:
+      213: 363066349558817063
+    second: ClusterFlowersBlue_31
+  - first:
+      213: -6189257486153382347
+    second: ClusterFlowersBlue_32
+  - first:
+      213: 5385930350927369366
+    second: ClusterFlowersBlue_33
+  - first:
+      213: 8698149681394555949
+    second: ClusterFlowersBlue_34
+  - first:
+      213: 4030846488652321117
+    second: ClusterFlowersBlue_35
+  - first:
+      213: -5214722113513437876
+    second: ClusterFlowersBlue_36
+  - first:
+      213: 8945100436637176490
+    second: ClusterFlowersBlue_37
+  - first:
+      213: 4709682516686528326
+    second: ClusterFlowersBlue_38
+  - first:
+      213: 4102749540180400975
+    second: ClusterFlowersBlue_39
+  - first:
+      213: -1883437001968112737
+    second: ClusterFlowersBlue_40
+  - first:
+      213: 5943131176119648904
+    second: ClusterFlowersBlue_41
+  - first:
+      213: -7164614802845224241
+    second: ClusterFlowersBlue_42
+  - first:
+      213: -8026488796661825595
+    second: ClusterFlowersBlue_43
+  - first:
+      213: 8692970683713180060
+    second: ClusterFlowersBlue_44
+  - first:
+      213: -4092747329920326097
+    second: ClusterFlowersBlue_45
+  - first:
+      213: -8474235720637071373
+    second: ClusterFlowersBlue_46
+  - first:
+      213: 1434160320064827384
+    second: ClusterFlowersBlue_47
+  - first:
+      213: -1163240445220212252
+    second: ClusterFlowersBlue_48
+  - first:
+      213: -251360079431128204
+    second: ClusterFlowersBlue_49
+  - first:
+      213: 2532759028789037250
+    second: ClusterFlowersBlue_50
+  - first:
+      213: 7773214563503624497
+    second: ClusterFlowersBlue_51
+  - first:
+      213: -1539664167208743198
+    second: ClusterFlowersBlue_52
+  - first:
+      213: 3955256736792738175
+    second: ClusterFlowersBlue_53
+  - first:
+      213: 7096587810936879261
+    second: ClusterFlowersBlue_54
+  - first:
+      213: 6731700746611623652
+    second: ClusterFlowersBlue_55
+  - first:
+      213: 1209468766823379447
+    second: ClusterFlowersBlue_56
+  - first:
+      213: -1922502000602687974
+    second: ClusterFlowersBlue_57
+  - first:
+      213: -1793260453535191881
+    second: ClusterFlowersBlue_58
+  - first:
+      213: -640167119509837175
+    second: ClusterFlowersBlue_59
+  - first:
+      213: -2453098999637730903
+    second: ClusterFlowersBlue_60
+  - first:
+      213: 3258534090010205111
+    second: ClusterFlowersBlue_61
+  - first:
+      213: 6695251816779445570
+    second: ClusterFlowersBlue_62
+  - first:
+      213: -3684872659100792437
+    second: ClusterFlowersBlue_63
+  - first:
+      213: 5752499386051585299
+    second: ClusterFlowersBlue_64
+  - first:
+      213: -6305311548268170016
+    second: ClusterFlowersBlue_65
+  - first:
+      213: 5006845796927247077
+    second: ClusterFlowersBlue_66
+  - first:
+      213: -4245542563133028172
+    second: ClusterFlowersBlue_67
+  - first:
+      213: 504949730354547590
+    second: ClusterFlowersBlue_68
+  - first:
+      213: -8627284227218217547
+    second: ClusterFlowersBlue_69
+  - first:
+      213: 614033024431563435
+    second: ClusterFlowersBlue_70
+  - first:
+      213: 3043945606185881303
+    second: ClusterFlowersBlue_71
+  - first:
+      213: -8004818087727509298
+    second: ClusterFlowersBlue_72
+  - first:
+      213: 1619360815519056763
+    second: ClusterFlowersBlue_73
+  - first:
+      213: 7299709433461998958
+    second: ClusterFlowersBlue_74
+  - first:
+      213: -759511332633446611
+    second: ClusterFlowersBlue_75
+  - first:
+      213: -5608331323145788551
+    second: ClusterFlowersBlue_76
+  - first:
+      213: 4838642568434882418
+    second: ClusterFlowersBlue_77
+  - first:
+      213: 1751326750695721557
+    second: ClusterFlowersBlue_78
+  - first:
+      213: -6085602832021035309
+    second: ClusterFlowersBlue_79
+  - first:
+      213: -2863876613250396615
+    second: ClusterFlowersBlue_80
+  - first:
+      213: 3402400339423658439
+    second: ClusterFlowersBlue_81
+  - first:
+      213: 4686592692417171014
+    second: ClusterFlowersBlue_82
+  - first:
+      213: 3797060338943918289
+    second: ClusterFlowersBlue_83
+  - first:
+      213: 1961739217412759546
+    second: ClusterFlowersBlue_84
+  - first:
+      213: 7899450660141643284
+    second: ClusterFlowersBlue_85
+  - first:
+      213: 4094209085945584705
+    second: ClusterFlowersBlue_86
+  - first:
+      213: 3508609355376231319
+    second: ClusterFlowersBlue_87
+  - first:
+      213: -7258673598216343659
+    second: ClusterFlowersBlue_88
+  - first:
+      213: 4473740840349084330
+    second: ClusterFlowersBlue_89
+  - first:
+      213: -3111541512665870050
+    second: ClusterFlowersBlue_90
+  - first:
+      213: -344048841249881083
+    second: ClusterFlowersBlue_91
+  - first:
+      213: -2396090825717541336
+    second: ClusterFlowersBlue_92
+  - first:
+      213: 452471001593196832
+    second: ClusterFlowersBlue_93
+  - first:
+      213: -87823748743983232
+    second: ClusterFlowersBlue_94
+  - first:
+      213: -3688015075705451156
+    second: ClusterFlowersBlue_95
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 300
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1083
+        width: 80
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e66cd6acab5792b0800000000000000
+      internalID: -5577888816383105308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_1
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 1118
+        width: 85
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38211ca987aa301e0800000000000000
+      internalID: -2232753555276492157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_2
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 1135
+        width: 68
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1037bed23f6783f80800000000000000
+      internalID: -8126614740770524415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_3
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 1090
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537409b967acf2b40800000000000000
+      internalID: 5417771487514871605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1121
+        width: 82
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333fcca1e4cf0c990800000000000000
+      internalID: -7367611577990843597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_5
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 1129
+        width: 76
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d67f6e0ad1f6efd0800000000000000
+      internalID: -2312895439760820528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_6
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 1059
+        width: 84
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f756781708e44c330800000000000000
+      internalID: 3730192704937092479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_7
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1113
+        width: 89
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d90cb718a7e7eaf0800000000000000
+      internalID: -367070135468684846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_8
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 1134
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26006234bd1b1b590800000000000000
+      internalID: -7660145935897984926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_10
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 1115
+        width: 63
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92125f2fe38490780800000000000000
+      internalID: -8716356168597561047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_11
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 1130
+        width: 71
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e5142e5eebb2e10800000000000000
+      internalID: 2174041139689119343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_12
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 1052
+        width: 118
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eafd1d0b2b172da0800000000000000
+      internalID: -5969772909338690843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_14
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 1028
+        width: 77
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb78e9ffa73527b90800000000000000
+      internalID: -7245637062746011716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_15
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 1007
+        width: 91
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2ac49835c43c95e0800000000000000
+      internalID: -1901586920994715092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_16
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 1032
+        width: 97
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8724ca7e912520e0800000000000000
+      internalID: -2295391470527174774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_17
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 1008
+        width: 93
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5929b9c0cb94fa660800000000000000
+      internalID: 7399213784807215765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_18
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 914
+        width: 144
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a1c55a67291f8b0800000000000000
+      internalID: -5120150263065470446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_19
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 1024
+        width: 69
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9725fd11c5c00e650800000000000000
+      internalID: 6260017071621362297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_20
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 909
+        width: 126
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b808908f88cb661e0800000000000000
+      internalID: -2204867671088332661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_21
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 904
+        width: 133
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3ba8f65094e68c0800000000000000
+      internalID: -4004182730990767171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_22
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 921
+        width: 87
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c5eae76a8f28560800000000000000
+      internalID: 7314682138776722568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_23
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 802
+        width: 142
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c24f5500970b4ae0800000000000000
+      internalID: -1564148130434301242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_24
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 919
+        width: 88
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aec0b2dba9efcdfa0800000000000000
+      internalID: -5774460681643684630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_25
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 938
+        width: 82
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 358ab8d6bd5094cf0800000000000000
+      internalID: -267676262857988013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_26
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 931
+        width: 84
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecd7a717bf4308370800000000000000
+      internalID: 8322710365925965262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_27
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 853
+        width: 99
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3a5381b7450dc80800000000000000
+      internalID: -8300041225579945027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_28
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 940
+        width: 72
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2c54473318543330800000000000000
+      internalID: 3689670834278128684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_29
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 835
+        width: 83
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5e8e8f300ce1cb0800000000000000
+      internalID: -4891261021984332310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_30
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 827
+        width: 83
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81dab30fd5509e600800000000000000
+      internalID: 497935134821690648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_31
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 783
+        width: 113
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721e95bdbeed90500800000000000000
+      internalID: 363066349558817063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_32
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 815
+        width: 117
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5368662cb175b1aa0800000000000000
+      internalID: -6189257486153382347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_34
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 810
+        width: 74
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c13baec0906b870800000000000000
+      internalID: 8698149681394555949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_35
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 802
+        width: 56
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d51904c668170f730800000000000000
+      internalID: 4030846488652321117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_36
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 747
+        width: 76
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4548a5ddd591a7b0800000000000000
+      internalID: -5214722113513437876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_37
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 716
+        width: 71
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa253f53471632c70800000000000000
+      internalID: 8945100436637176490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_38
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 679
+        width: 136
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64fd7f3cb472c5140800000000000000
+      internalID: 4709682516686528326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_39
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 753
+        width: 67
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4b99d038f4efe830800000000000000
+      internalID: 4102749540180400975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_40
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 629
+        width: 143
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b2ddc8600bcd5e0800000000000000
+      internalID: -1883437001968112737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_41
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 657
+        width: 124
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882492e015e3a7250800000000000000
+      internalID: 5943131176119648904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_42
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 716
+        width: 76
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc2b7ebebcc229c90800000000000000
+      internalID: -7164614802845224241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_43
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 766
+        width: 73
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cfb15137fe2c9090800000000000000
+      internalID: -8026488796661825595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_44
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 739
+        width: 61
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91db9d87c2a3a870800000000000000
+      internalID: 8692970683713180060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_45
+      rect:
+        serializedVersion: 2
+        x: 1019
+        y: 642
+        width: 134
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26abacdcf3a337c0800000000000000
+      internalID: -4092747329920326097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_46
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 642
+        width: 63
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff3080b287756a80800000000000000
+      internalID: -8474235720637071373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_47
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 533
+        width: 142
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ffac6c663927e310800000000000000
+      internalID: 1434160320064827384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_48
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 592
+        width: 75
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1384a6af65bdfe0800000000000000
+      internalID: -1163240445220212252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_49
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 533
+        width: 137
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47b2bcae65df28cf0800000000000000
+      internalID: -251360079431128204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_50
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 510
+        width: 144
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c842a4eaea262320800000000000000
+      internalID: 2532759028789037250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_51
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 655
+        width: 98
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 131d684167100eb60800000000000000
+      internalID: 7773214563503624497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_52
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 466
+        width: 149
+        height: 148
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee0020f89302aae0800000000000000
+      internalID: -1539664167208743198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_53
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 474
+        width: 63
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f797008db05e3e630800000000000000
+      internalID: 3955256736792738175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_54
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 430
+        width: 152
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d987244c3052c7260800000000000000
+      internalID: 7096587810936879261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_55
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 532
+        width: 72
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e68408b92ecb6d50800000000000000
+      internalID: 6731700746611623652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_56
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 507
+        width: 131
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f1ff657f65e8c010800000000000000
+      internalID: 1209468766823379447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_57
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 481
+        width: 153
+        height: 154
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a165916cd96e155e0800000000000000
+      internalID: -1922502000602687974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_58
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 393
+        width: 73
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bc674d5e1f0d17e0800000000000000
+      internalID: -1793260453535191881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_59
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 414
+        width: 74
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a2bb4856bad17f0800000000000000
+      internalID: -640167119509837175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_60
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 321
+        width: 124
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a91ab7f477d4fdd0800000000000000
+      internalID: -2453098999637730903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_61
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 307
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb1f8b8d73a83d20800000000000000
+      internalID: 3258534090010205111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_62
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 392
+        width: 136
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2457deced005aec50800000000000000
+      internalID: 6695251816779445570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_63
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 392
+        width: 130
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b898fbff6d3bcdcc0800000000000000
+      internalID: -3684872659100792437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_64
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 360
+        width: 126
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 315e14ca6bbf4df40800000000000000
+      internalID: 5752499386051585299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_65
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 188
+        width: 152
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4be47cd880f78a0800000000000000
+      internalID: -6305311548268170016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_67
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 309
+        width: 75
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b887ad588dc415c0800000000000000
+      internalID: -4245542563133028172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_68
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 246
+        width: 143
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b463bba11f10700800000000000000
+      internalID: 504949730354547590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_69
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 265
+        width: 143
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5e35464bab54880800000000000000
+      internalID: -8627284227218217547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_70
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 263
+        width: 133
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba22a9d48cb758800800000000000000
+      internalID: 614033024431563435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_71
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 279
+        width: 79
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de025cb6644e3a20800000000000000
+      internalID: 3043945606185881303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_72
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 183
+        width: 139
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0516d4c5c29e090800000000000000
+      internalID: -8004818087727509298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_74
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 175
+        width: 89
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e650211ed07cd4560800000000000000
+      internalID: 7299709433461998958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_75
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 114
+        width: 134
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27ff7f877ca575f0800000000000000
+      internalID: -759511332633446611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_76
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 125
+        width: 98
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973e23530643b22b0800000000000000
+      internalID: -5608331323145788551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_78
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 132
+        width: 125
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a8bdc9666fd4810800000000000000
+      internalID: 1751326750695721557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_79
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 170
+        width: 85
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d6664997789b8ba0800000000000000
+      internalID: -6085602832021035309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_80
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 174
+        width: 66
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e49aac4677148d0800000000000000
+      internalID: -2863876613250396615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_81
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 97
+        width: 93
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c1040ff411c73f20800000000000000
+      internalID: 3402400339423658439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_82
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 114
+        width: 71
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e877e193f1a0140800000000000000
+      internalID: 4686592692417171014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_83
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 16
+        width: 124
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d00a75b24ed1b430800000000000000
+      internalID: 3797060338943918289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_84
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 99
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff17dbac6f793b10800000000000000
+      internalID: 1961739217412759546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_85
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 2
+        width: 124
+        height: 127
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416b776b58c70ad60800000000000000
+      internalID: 7899450660141643284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_86
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 42
+        width: 106
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14c96fbb87d81d830800000000000000
+      internalID: 4094209085945584705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_87
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 117
+        width: 62
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79300da8e9511b030800000000000000
+      internalID: 3508609355376231319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_88
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 52
+        width: 93
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59feecd02d2044b90800000000000000
+      internalID: -7258673598216343659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_89
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 111
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaa2a26679be51e30800000000000000
+      internalID: 4473740840349084330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_90
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 23
+        width: 61
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e115ba9da7591d4d0800000000000000
+      internalID: -3111541512665870050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_91
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 0
+        width: 108
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5048ae7d661b93bf0800000000000000
+      internalID: -344048841249881083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_92
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 5
+        width: 91
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826988bc6106fbed0800000000000000
+      internalID: -2396090825717541336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_93
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 0
+        width: 89
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 021b0298aff774600800000000000000
+      internalID: 452471001593196832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_94
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 8
+        width: 71
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f854d04ccf7cef0800000000000000
+      internalID: -87823748743983232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClusterFlowersBlue_95
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 15
+        width: 77
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d8a4e14d981dcc0800000000000000
+      internalID: -3688015075705451156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7fdef2ff80666a2479cea2054b6a8bee
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ClusterFlowersBlue_0: -5577888816383105308
+      ClusterFlowersBlue_1: -2232753555276492157
+      ClusterFlowersBlue_10: -8716356168597561047
+      ClusterFlowersBlue_11: 2174041139689119343
+      ClusterFlowersBlue_12: -5969772909338690843
+      ClusterFlowersBlue_13: -238122869639720096
+      ClusterFlowersBlue_14: -7245637062746011716
+      ClusterFlowersBlue_15: -1901586920994715092
+      ClusterFlowersBlue_16: -2295391470527174774
+      ClusterFlowersBlue_17: 7399213784807215765
+      ClusterFlowersBlue_18: -5120150263065470446
+      ClusterFlowersBlue_19: 6260017071621362297
+      ClusterFlowersBlue_2: -8126614740770524415
+      ClusterFlowersBlue_20: -2204867671088332661
+      ClusterFlowersBlue_21: -4004182730990767171
+      ClusterFlowersBlue_22: 7314682138776722568
+      ClusterFlowersBlue_23: -1564148130434301242
+      ClusterFlowersBlue_24: -5774460681643684630
+      ClusterFlowersBlue_25: -267676262857988013
+      ClusterFlowersBlue_26: 8322710365925965262
+      ClusterFlowersBlue_27: -8300041225579945027
+      ClusterFlowersBlue_28: 3689670834278128684
+      ClusterFlowersBlue_29: -4891261021984332310
+      ClusterFlowersBlue_3: 5417771487514871605
+      ClusterFlowersBlue_30: 497935134821690648
+      ClusterFlowersBlue_31: 363066349558817063
+      ClusterFlowersBlue_32: -6189257486153382347
+      ClusterFlowersBlue_33: 5385930350927369366
+      ClusterFlowersBlue_34: 8698149681394555949
+      ClusterFlowersBlue_35: 4030846488652321117
+      ClusterFlowersBlue_36: -5214722113513437876
+      ClusterFlowersBlue_37: 8945100436637176490
+      ClusterFlowersBlue_38: 4709682516686528326
+      ClusterFlowersBlue_39: 4102749540180400975
+      ClusterFlowersBlue_4: -7367611577990843597
+      ClusterFlowersBlue_40: -1883437001968112737
+      ClusterFlowersBlue_41: 5943131176119648904
+      ClusterFlowersBlue_42: -7164614802845224241
+      ClusterFlowersBlue_43: -8026488796661825595
+      ClusterFlowersBlue_44: 8692970683713180060
+      ClusterFlowersBlue_45: -4092747329920326097
+      ClusterFlowersBlue_46: -8474235720637071373
+      ClusterFlowersBlue_47: 1434160320064827384
+      ClusterFlowersBlue_48: -1163240445220212252
+      ClusterFlowersBlue_49: -251360079431128204
+      ClusterFlowersBlue_5: -2312895439760820528
+      ClusterFlowersBlue_50: 2532759028789037250
+      ClusterFlowersBlue_51: 7773214563503624497
+      ClusterFlowersBlue_52: -1539664167208743198
+      ClusterFlowersBlue_53: 3955256736792738175
+      ClusterFlowersBlue_54: 7096587810936879261
+      ClusterFlowersBlue_55: 6731700746611623652
+      ClusterFlowersBlue_56: 1209468766823379447
+      ClusterFlowersBlue_57: -1922502000602687974
+      ClusterFlowersBlue_58: -1793260453535191881
+      ClusterFlowersBlue_59: -640167119509837175
+      ClusterFlowersBlue_6: 3730192704937092479
+      ClusterFlowersBlue_60: -2453098999637730903
+      ClusterFlowersBlue_61: 3258534090010205111
+      ClusterFlowersBlue_62: 6695251816779445570
+      ClusterFlowersBlue_63: -3684872659100792437
+      ClusterFlowersBlue_64: 5752499386051585299
+      ClusterFlowersBlue_65: -6305311548268170016
+      ClusterFlowersBlue_66: 5006845796927247077
+      ClusterFlowersBlue_67: -4245542563133028172
+      ClusterFlowersBlue_68: 504949730354547590
+      ClusterFlowersBlue_69: -8627284227218217547
+      ClusterFlowersBlue_7: -367070135468684846
+      ClusterFlowersBlue_70: 614033024431563435
+      ClusterFlowersBlue_71: 3043945606185881303
+      ClusterFlowersBlue_72: -8004818087727509298
+      ClusterFlowersBlue_73: 1619360815519056763
+      ClusterFlowersBlue_74: 7299709433461998958
+      ClusterFlowersBlue_75: -759511332633446611
+      ClusterFlowersBlue_76: -5608331323145788551
+      ClusterFlowersBlue_77: 4838642568434882418
+      ClusterFlowersBlue_78: 1751326750695721557
+      ClusterFlowersBlue_79: -6085602832021035309
+      ClusterFlowersBlue_8: -7660145935897984926
+      ClusterFlowersBlue_80: -2863876613250396615
+      ClusterFlowersBlue_81: 3402400339423658439
+      ClusterFlowersBlue_82: 4686592692417171014
+      ClusterFlowersBlue_83: 3797060338943918289
+      ClusterFlowersBlue_84: 1961739217412759546
+      ClusterFlowersBlue_85: 7899450660141643284
+      ClusterFlowersBlue_86: 4094209085945584705
+      ClusterFlowersBlue_87: 3508609355376231319
+      ClusterFlowersBlue_88: -7258673598216343659
+      ClusterFlowersBlue_89: 4473740840349084330
+      ClusterFlowersBlue_9: 8926830065928661279
+      ClusterFlowersBlue_90: -3111541512665870050
+      ClusterFlowersBlue_91: -344048841249881083
+      ClusterFlowersBlue_92: -2396090825717541336
+      ClusterFlowersBlue_93: 452471001593196832
+      ClusterFlowersBlue_94: -87823748743983232
+      ClusterFlowersBlue_95: -3688015075705451156
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

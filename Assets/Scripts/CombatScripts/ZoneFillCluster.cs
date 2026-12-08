@@ -42,6 +42,8 @@ public class ZoneFillCluster
         this.minScale = minScale;
         this.maxScale = maxScale;
         this.allowedOverlap = allowedOverlap;
+
+        maxPoints -= (int)(spacing * 100);
     }
 
     public void Generate(CompositeCollider2D clusterCollider,
@@ -101,7 +103,6 @@ public class ZoneFillCluster
                     break;
                 }
 
-                // Не удалось найти новую подходящую область.
                 if (firstPoint == null) break;
 
                 points.Add(firstPoint);
@@ -181,121 +182,11 @@ public class ZoneFillCluster
             }
         }
 
-        // Создание декоративных объектов.
         foreach (DecorationPoint point in points)
         {
             CreateDecoration(point, decorationParent);
         }
     }
-
-    /*public void Generate(CompositeCollider2D clusterCollider, Transform decorationParent, List<Sprite> sprites)
-    {
-        if (clusterCollider == null)
-        {
-            Debug.LogError("ZoneFillCluster: Collider is missing.");
-            return;
-        }
-
-        this.sprites = sprites;
-        Bounds bounds = clusterCollider.bounds;
-
-        List<DecorationPoint> points = new();
-        List<int> activePoints = new();
-
-        // Initial point
-        DecorationPoint firstPoint = null;
-
-        for (int i = 0; i < 1000; i++)
-        {
-            Vector2 randomPosition = new Vector2(
-                Random.Range(bounds.min.x, bounds.max.x),
-                Random.Range(bounds.min.y, bounds.max.y)
-            );
-
-            if (!TryCreatePoint(randomPosition, clusterCollider, decorationParent, out firstPoint)) continue;
-
-            break;
-        }
-
-        if (firstPoint == null) return;
-
-        points.Add(firstPoint);
-        activePoints.Add(0);
-
-        // Poisson Disk Sampling
-        while (activePoints.Count > 0 && points.Count < maxPoints)
-        {
-            int activeIndex = Random.Range(0, activePoints.Count);
-            int pointIndex = activePoints[activeIndex];
-
-            DecorationPoint sourcePoint = points[pointIndex];
-
-            bool foundNewPoint = false;
-
-            for (int attempt = 0; attempt < rejectionSamples; attempt++)
-            {
-                float angle = Random.Range(0f, Mathf.PI * 2f);
-
-                Vector2 direction = new Vector2(
-                    Mathf.Cos(angle),
-                    Mathf.Sin(angle)
-                );
-
-                // Select a sprite and calculate its size.
-                Sprite candidateSprite = sprites[Random.Range(0, sprites.Count)];
-                float candidateScale = Random.Range(minScale, maxScale);
-                float candidateRadius = CalculateRadius(candidateSprite, candidateScale, decorationParent);
-
-                // Required distance between centers.
-                float requiredDistance = sourcePoint.radius + candidateRadius + spacing;
-                requiredDistance = Mathf.Max(0.02f, requiredDistance);
-                float distance = Random.Range(requiredDistance, requiredDistance * 2f);
-
-                Vector2 candidatePosition = sourcePoint.position + direction * distance;
-
-                // Check cluster boundary.
-                if (!IsSpriteInsideCluster(candidatePosition,
-                                        candidateRadius,
-                                        clusterCollider))
-                {
-                    continue;
-                }
-
-                // Check distance from other objects.
-                if (!HasEnoughSpace(candidatePosition,
-                                candidateRadius,
-                                points))
-                {
-                    continue;
-                }
-
-                DecorationPoint newPoint = new()
-                {
-                    position = candidatePosition,
-                    sprite = candidateSprite,
-                    radius = candidateRadius,
-                    scale = candidateScale
-                };
-
-                points.Add(newPoint);
-                activePoints.Add(points.Count - 1);
-
-                foundNewPoint = true;
-                break;
-            }
-
-            if (!foundNewPoint)
-            {
-                activePoints.RemoveAt(activeIndex);
-            }
-        }
-
-        // Create decorative objects.
-        foreach (DecorationPoint point in points)
-        {
-            CreateDecoration(point, decorationParent);
-        }
-    }*/
 
     private bool TryCreatePoint(Vector2 position,
                                 CompositeCollider2D collider,

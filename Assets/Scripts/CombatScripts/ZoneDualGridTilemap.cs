@@ -15,16 +15,14 @@ public class ZoneDualGridTilemap : MonoBehaviour
     protected static Dictionary<Tuple<bool, bool, bool, bool>, TileBase> neighbourTupleToTile;
 
     private Tilemap tilemapToPlace;
-    private Tilemap tilemapBase;
-
-    private TileBase baseTile;
+    private HashSet<Vector3Int> tileBase;
 
     // The tiles on the display tilemap will recalculate themselves based on the placeholder tilemap
-    public void RefreshDisplayTilemap(List<TileBase> tilesSample, Tilemap tilemapBase)
+    public void RefreshDisplayTilemap(List<TileBase> tilesSample, HashSet<Vector3Int> tilesBase)
     {
-        tilemapToPlace = gameObject.GetComponent<Tilemap>(); //Возможно, присвоить класс объекту
-        this.tilemapBase = tilemapBase;
-        baseTile = tilesSample[0];
+        tilemapToPlace = gameObject.GetComponent<Tilemap>();
+        
+        this.tileBase = tilesBase;
 
         neighbourTupleToTile = new() {
             {new (true, true, true, true), tilesSample[6]},
@@ -84,7 +82,7 @@ public class ZoneDualGridTilemap : MonoBehaviour
 
     private bool getPlaceholderTileTypeAt(Vector3Int coords)
     {
-        if (tilemapBase.GetTile(coords) == baseTile) return true;
+        if (tileBase.Contains(coords)) return true;
         else return false;
     }
 }

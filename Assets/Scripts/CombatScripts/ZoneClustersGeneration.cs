@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.UIElements;
+using static UnityEngine.EventSystems.EventTrigger;
 
 public class ZoneClustersGeneration : MonoBehaviour
 {
@@ -17,24 +19,32 @@ public class ZoneClustersGeneration : MonoBehaviour
     {
         if (clusterRuleSprites == null || clusterRuleSprites.Count == 0) return;
 
-        GameObject tilemapBase = new GameObject("BackgroundTilemapClustersBase");
-        tilemapBase.transform.SetParent(tipemapParent, false);
-        tilemapBase.AddComponent<Tilemap>();
-        tilemapBase.AddComponent<TilemapRenderer>();
-        tilemapBase.GetComponent<TilemapRenderer>().sortingOrder = 1;
-        tilemapBase.GetComponent<TilemapRenderer>().sortingLayerName = "Background";
-
-        Dictionary<GameObject, ZoneBackgroundTiles.SpriteSet> tilemapToPlaceList = new Dictionary<GameObject, ZoneBackgroundTiles.SpriteSet>();
+        Dictionary<int, HashSet<Vector3Int>> clusterPositions = new();
+        HashSet<Vector3Int> occupiedPositions = new();
         foreach (var entry in clusterRuleSprites)
         {
             int clusterCount = Random.Range(entry.minClusterCount, entry.maxClusterCount + 1);
             if (clusterCount <= 0) continue;
 
-            GameObject tilemapToPlace = new GameObject("BackgroundTilemap" + clusterRuleSprites.IndexOf(entry));
+            int clusterIndex = clusterRuleSprites.IndexOf(entry);
+
+            if (!clusterPositions.ContainsKey(clusterIndex)) clusterPositions.Add(clusterIndex, new HashSet<Vector3Int>());
+
+            for (int i = 0; i < clusterCount; i++)
+            {
+                GeneratePerlinCluster(entry.minClusterRadius, 
+                                   entry.maxClusterRadius,
+                                   clusterPositions[clusterIndex],
+                                   occupiedPositions);
+            }
+        }
+        foreach (var clusterIndex in clusterPositions)
+        {
+            GameObject tilemapToPlace = new GameObject("BackgroundTilemap" + clusterIndex.Key);
             tilemapToPlace.transform.SetParent(tipemapParent, false);
             tilemapToPlace.AddComponent<Tilemap>();
             tilemapToPlace.AddComponent<TilemapRenderer>();
-            tilemapToPlace.GetComponent<TilemapRenderer>().sortingOrder = clusterRuleSprites.IndexOf(entry) + 2;
+            tilemapToPlace.GetComponent<TilemapRenderer>().sortingOrder = clusterIndex.Key + 2;
             tilemapToPlace.GetComponent<TilemapRenderer>().sortingLayerName = "Background";
             tilemapToPlace.AddComponent<ZoneDualGridTilemap>();
             tilemapToPlace.GetComponent<Transform>().position = new Vector3(1, 1, 0);
@@ -45,45 +55,35 @@ public class ZoneClustersGeneration : MonoBehaviour
             tilemapToPlace.GetComponent<CompositeCollider2D>().isTrigger = true;
             tilemapToPlace.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
 
-            for (int i = 0; i < clusterCount; i++)
-            {
-                GeneratePerlinCluster(entry.minClusterRadius, 
-                                   entry.maxClusterRadius,
-                                   tilemapBase.GetComponent<Tilemap>());
-            }
-            tilemapToPlaceList.Add(tilemapToPlace, entry);
-        }
-        foreach (var tilemapAndEntry in tilemapToPlaceList)
-        {
-            tilemapAndEntry.Key.GetComponent<ZoneDualGridTilemap>()
-                .RefreshDisplayTilemap(tilesSample, tilemapBase.GetComponent<Tilemap>());
+            tilemapToPlace.GetComponent<ZoneDualGridTilemap>()
+                .RefreshDisplayTilemap(tilesSample, clusterIndex.Value);
 
-            tilemapAndEntry.Key.GetComponent<TilemapCollider2D>().ProcessTilemapChanges();
+            tilemapToPlace.GetComponent<TilemapCollider2D>().ProcessTilemapChanges();
 
-            tilemapAndEntry.Key.GetComponent<CompositeCollider2D>().GenerateGeometry();
+            tilemapToPlace.GetComponent<CompositeCollider2D>().GenerateGeometry();
 
             Physics2D.SyncTransforms();
 
             ZoneFillCluster zoneFillCluster = new ZoneFillCluster();
             zoneFillCluster.Setup(
-                spacing: tilemapAndEntry.Value.fillSpacing,
-                minScale: tilemapAndEntry.Value.minScale,
-                maxScale: tilemapAndEntry.Value.maxScale,
-                allowedOverlap: tilemapAndEntry.Value.allowedOverlap
+                spacing: clusterRuleSprites[clusterIndex.Key].fillSpacing,
+                minScale: clusterRuleSprites[clusterIndex.Key].minScale,
+                maxScale: clusterRuleSprites[clusterIndex.Key].maxScale,
+                allowedOverlap: clusterRuleSprites[clusterIndex.Key].allowedOverlap
             );
             zoneFillCluster.Generate(
-                tilemapAndEntry.Key.GetComponent<CompositeCollider2D>(),
-                tilemapAndEntry.Key.transform,
-                tilemapAndEntry.Value.clusterSprites
+                tilemapToPlace.GetComponent<CompositeCollider2D>(),
+                tilemapToPlace.transform,
+                clusterRuleSprites[clusterIndex.Key].clusterSprites
             );
             zoneFillCluster = null;
-            tilemapAndEntry.Key.GetComponent<Tilemap>().ClearAllTiles();
+            tilemapToPlace.GetComponent<Tilemap>().ClearAllTiles();
         }
-
-        tilemapBase.GetComponent<Tilemap>().ClearAllTiles();
     }
 
-    public void GeneratePerlinCluster(int minClusterRadius, int maxClusterRadius, Tilemap tilemap)
+    public void GeneratePerlinCluster(int minClusterRadius, int maxClusterRadius,
+                                    HashSet<Vector3Int> clusterPositions,
+                                    HashSet<Vector3Int> occupiedPositions)
     {
         float minRadiusCoef = 0.7f;
         float maxRadiusCoef = 1.15f;
@@ -124,7 +124,12 @@ public class ZoneClustersGeneration : MonoBehaviour
 
                 if (distance <= localRadius)
                 {
-                    tilemap.SetTile(new Vector3Int(x, y, 0), tilesSample[0]);
+                    Vector3Int position = new Vector3Int(x, y, 0);
+
+                    if (occupiedPositions.Contains(position)) continue;
+
+                    clusterPositions.Add(position);
+                    occupiedPositions.Add(position);
                 }
             }
         }
