@@ -18,7 +18,7 @@ public class ObstacleGeneration : MonoBehaviour
 
     public void GenerateObstacles(ObstacleType[] obstacleTypes, int count)
     {
-        /*float totalWeight = 0;
+        float totalWeight = 0;
         for (int i = 0; i < obstacleTypes.Length; i++)
         {
             totalWeight += obstacleTypes[i].spawnWeight;
@@ -32,15 +32,13 @@ public class ObstacleGeneration : MonoBehaviour
         }
         choosenObstacles = choosenObstacles.OrderBy(x => x.generationType == ObstacleType.GenerationType.Cluster ? 0 : 1).ToList();
 
+        List<ObstacleType.TileEntry> clustersToGenerate = new();
         foreach (var type in choosenObstacles)
         {
             Debug.Log($"Generating obstacle: {type.name}, GenerationType: {type.generationType}");
             if (type.generationType == ObstacleType.GenerationType.Cluster)
             {
-                ZoneClustersGeneration.Instance.GenerateOneCluster(type.clusterRuleTiles.tile,
-                                                                type.clusterRuleTiles.minClusterRadius,
-                                                                type.clusterRuleTiles.maxClusterRadius,
-                                                                obstaclesTilemap);
+                clustersToGenerate.Add(type.clusterRuleTiles);
             }
             else if (type.generationType == ObstacleType.GenerationType.Object)
             {
@@ -50,35 +48,9 @@ public class ObstacleGeneration : MonoBehaviour
                     Debug.LogWarning($"Failed to generate object {type.prefab.name}.");
                 }
             }
-        }*/
-        /*
-        int clusteredCount = Random.Range(0, count + 1);
-        int objectCount = count - clusteredCount;
-        while (clusteredCount > 0)
-        {
-            ObstacleType type = ChooseObstacle(obstacleTypes, totalWeight);
-            if (type.generationType == ObstacleType.GenerationType.Cluster)
-            {
-                ZoneClustersGeneration.Instance.GenerateOneCluster(type.clusterRuleTiles.tile, 
-                                                                type.clusterRuleTiles.minClusterRadius, 
-                                                                type.clusterRuleTiles.maxClusterRadius, 
-                                                                obstaclesTilemap);
-                clusteredCount--;
-            }
         }
-        while (objectCount > 0)
-        {
-            ObstacleType type = ChooseObstacle(obstacleTypes, totalWeight);
-            if (type.generationType == ObstacleType.GenerationType.Object)
-            {
-                bool success = GenerateObjects(type.prefab, type.footprint);
-                if (success)
-                {
-                    objectCount--;
-                }
-            }
-        }*/
-        obstaclesTilemap.RefreshAllTiles();
+
+        ZoneClustersGeneration.Instance.GenerateObstacleCluster(clustersToGenerate);
     }
 
     private ObstacleType ChooseObstacle(ObstacleType[] candidates, float totalWeight)

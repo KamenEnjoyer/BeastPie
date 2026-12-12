@@ -16,9 +16,8 @@ public class ZoneLoading : MonoBehaviour
 
         ZoneGeneration.Instance?.Generate(currentZone.backgroundTileSet);
 
-
-        /*int rand = Random.Range(currentZone.minObstacles, currentZone.maxObstacles + 1);
-        ObstacleGeneration.Instance?.GenerateObstacles(currentZone.obstacles, rand < 0 ? 0 : rand);*/
+        int rand = Random.Range(currentZone.minObstacles, currentZone.maxObstacles + 1);
+        ObstacleGeneration.Instance?.GenerateObstacles(currentZone.obstacles, rand < 0 ? 0 : rand);
 
         EnemySpawner.Instance.Setup(
             currentZone.minEnemies,

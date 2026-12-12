@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -24,7 +25,7 @@ public class ObstacleType : ScriptableObject
     [Serializable]
     public struct TileEntry
     {
-        public TileBase tile;
+        public List<TileBase> tilesSample;
 
         [Min(1)]
         [SerializeField] public int minClusterRadius;

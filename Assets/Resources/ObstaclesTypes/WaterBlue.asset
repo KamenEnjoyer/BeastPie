@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b923528a781fdbe46ba17f31fa9c7589, type: 3}
+  m_Name: WaterBlue
+  m_EditorClassIdentifier: Assembly-CSharp::ObstacleType
+  generationType: 0
+  prefab: {fileID: 0}
+  footprint: {x: 1, y: 1}
+  destructible: 0
+  health: 0
+  clusterRuleTiles:
+    tilesSample:
+    - {fileID: 11400000, guid: 72756c16013c745408340a1502ff522b, type: 2}
+    - {fileID: 11400000, guid: e119c4de87dd55841a216ad7730286bb, type: 2}
+    - {fileID: 11400000, guid: 919c19655c11a3b4598bc2c84a0baa0f, type: 2}
+    - {fileID: 11400000, guid: 6634082dc7e483644a1fdc7050434d7f, type: 2}
+    - {fileID: 11400000, guid: a5188f260a484ed41898026b1546dbd6, type: 2}
+    - {fileID: 11400000, guid: 23331d6081bf46e41b024799be19b279, type: 2}
+    - {fileID: 11400000, guid: 24e67c2a8ffa77143b1e7a01cb571147, type: 2}
+    - {fileID: 11400000, guid: cf5d3dba4bf6a734ab73a8d2b7dc884a, type: 2}
+    - {fileID: 11400000, guid: c630bdbec94220e49b835b1e26d83fd0, type: 2}
+    - {fileID: 11400000, guid: 38767eb68b3bc6f41a4a92d8c4c6c82b, type: 2}
+    - {fileID: 11400000, guid: 7ca6434c27e49e444bdffb04bfa11c02, type: 2}
+    - {fileID: 11400000, guid: 3535b8acb26ac8140a179828ab052455, type: 2}
+    - {fileID: 11400000, guid: 05bba7facc69f7745a2262c388de4def, type: 2}
+    - {fileID: 11400000, guid: b0b095ccfafd60d44be829804ad1264b, type: 2}
+    - {fileID: 11400000, guid: da2c11e36b5e11d41ab1deb01dd5f3bb, type: 2}
+    minClusterRadius: 1
+    maxClusterRadius: 3
+  spawnWeight: 1
+  blocks: -1
+  blocksProjectiles: 1

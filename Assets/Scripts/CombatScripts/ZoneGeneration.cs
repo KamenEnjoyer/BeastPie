@@ -27,7 +27,7 @@ public class ZoneGeneration : MonoBehaviour
 
         GenerateBackground(tilesSet.baseTiles);
 
-        ZoneClustersGeneration.Instance?.GenerateBackClusters(tilesSet.spriteSets);
+        ZoneClustersGeneration.Instance?.GenerateBackClustersFromSprites(tilesSet.spriteSets);
     }
 
     public void GetVisibleCellBounds()

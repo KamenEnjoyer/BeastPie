@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using UnityEngine.UIElements;
 using static UnityEngine.EventSystems.EventTrigger;
 
 public class ZoneClustersGeneration : MonoBehaviour
 {
-    [SerializeField] private Transform tipemapParent;
+    [SerializeField] private Transform tilemapParent;
     [SerializeField] private List<TileBase> tilesSample;
 
     public static ZoneClustersGeneration Instance;
@@ -15,7 +14,7 @@ public class ZoneClustersGeneration : MonoBehaviour
         Instance = this;
     }
 
-    public void GenerateBackClusters(List<ZoneBackgroundTiles.SpriteSet> clusterRuleSprites)
+    public void GenerateBackClustersFromSprites(List<ZoneBackgroundTiles.SpriteSet> clusterRuleSprites)
     {
         if (clusterRuleSprites == null || clusterRuleSprites.Count == 0) return;
 
@@ -41,19 +40,23 @@ public class ZoneClustersGeneration : MonoBehaviour
         foreach (var clusterIndex in clusterPositions)
         {
             GameObject tilemapToPlace = new GameObject("BackgroundTilemap" + clusterIndex.Key);
-            tilemapToPlace.transform.SetParent(tipemapParent, false);
+            tilemapToPlace.transform.SetParent(tilemapParent, false);
             tilemapToPlace.AddComponent<Tilemap>();
             tilemapToPlace.AddComponent<TilemapRenderer>();
             tilemapToPlace.GetComponent<TilemapRenderer>().sortingOrder = clusterIndex.Key + 2;
             tilemapToPlace.GetComponent<TilemapRenderer>().sortingLayerName = "Background";
             tilemapToPlace.AddComponent<ZoneDualGridTilemap>();
-            tilemapToPlace.GetComponent<Transform>().position = new Vector3(1, 1, 0);
+            tilemapToPlace.GetComponent<Transform>().position = new Vector3(0.5f, 0.5f, 0);
             tilemapToPlace.AddComponent<TilemapCollider2D>();
             tilemapToPlace.GetComponent<TilemapCollider2D>().compositeOperation = TilemapCollider2D.CompositeOperation.Merge;
             tilemapToPlace.AddComponent<CompositeCollider2D>();
             tilemapToPlace.GetComponent<CompositeCollider2D>().geometryType = CompositeCollider2D.GeometryType.Polygons;
             tilemapToPlace.GetComponent<CompositeCollider2D>().isTrigger = true;
             tilemapToPlace.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+
+            Vector3 cellOffset = tilemapParent.GetComponent<Grid>()
+                .CellToLocal(new Vector3Int(1, 1, 0));
+            tilemapToPlace.transform.localPosition = cellOffset * 0.5f;
 
             tilemapToPlace.GetComponent<ZoneDualGridTilemap>()
                 .RefreshDisplayTilemap(tilesSample, clusterIndex.Value);
@@ -78,6 +81,57 @@ public class ZoneClustersGeneration : MonoBehaviour
             );
             zoneFillCluster = null;
             tilemapToPlace.GetComponent<Tilemap>().ClearAllTiles();
+        }
+    }
+
+    public void GenerateObstacleCluster(List<ObstacleType.TileEntry> tileEntries)
+    {
+        if (tileEntries == null || tileEntries.Count == 0) return;
+
+        Dictionary<int, HashSet<Vector3Int>> clusterPositions = new();
+        HashSet<Vector3Int> occupiedPositions = new();
+        foreach (var entry in tileEntries)
+        {
+            int clusterIndex = tileEntries.IndexOf(entry);
+
+            if (!clusterPositions.ContainsKey(clusterIndex)) clusterPositions.Add(clusterIndex, new HashSet<Vector3Int>());
+
+            GeneratePerlinCluster(entry.minClusterRadius,
+                                   entry.maxClusterRadius,
+                                   clusterPositions[clusterIndex],
+                                   occupiedPositions);
+        }
+
+        foreach (var clusterIndex in clusterPositions)
+        {
+            GameObject tilemapToPlace = new GameObject("ObstacleTilemap" + clusterIndex.Key);
+            tilemapToPlace.transform.SetParent(tilemapParent, false);
+            tilemapToPlace.AddComponent<Tilemap>();
+            tilemapToPlace.AddComponent<TilemapRenderer>();
+            tilemapToPlace.GetComponent<TilemapRenderer>().sortingOrder = clusterIndex.Key + 2;
+            tilemapToPlace.GetComponent<TilemapRenderer>().sortingLayerName = "WalkObstacle";
+            tilemapToPlace.AddComponent<ZoneDualGridTilemap>();
+            tilemapToPlace.AddComponent<TilemapCollider2D>();
+            tilemapToPlace.GetComponent<TilemapCollider2D>().compositeOperation = TilemapCollider2D.CompositeOperation.Merge;
+            tilemapToPlace.AddComponent<CompositeCollider2D>();
+            tilemapToPlace.GetComponent<CompositeCollider2D>().geometryType = CompositeCollider2D.GeometryType.Polygons;
+            tilemapToPlace.GetComponent<CompositeCollider2D>().isTrigger = false;
+            tilemapToPlace.GetComponent<CompositeCollider2D>().includeLayers = LayerMask.GetMask("Obstacle");
+            tilemapToPlace.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Static;
+
+            Vector3 cellOffset = tilemapParent.GetComponent<Grid>()
+                .CellToLocal(new Vector3Int(1, 1, 0));
+            tilemapToPlace.transform.localPosition = cellOffset * 0.5f;
+
+            tilemapToPlace.GetComponent<ZoneDualGridTilemap>()
+                .RefreshDisplayTilemap(tileEntries[clusterIndex.Key].tilesSample, clusterIndex.Value);
+
+            tilemapToPlace.GetComponent<TilemapCollider2D>().ProcessTilemapChanges();
+
+            tilemapToPlace.GetComponent<CompositeCollider2D>().GenerateGeometry();
+
+            Physics2D.SyncTransforms();
+
         }
     }
 
