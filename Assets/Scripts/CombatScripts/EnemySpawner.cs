@@ -16,6 +16,8 @@ public class EnemySpawner : MonoBehaviour
     private ZoneType.Enemies[] enemies;
     private Camera mainCamera;
 
+    private HashSet<Vector3Int> obstaclePositions;
+
     private List<GameObject> spawnedEnemies = new List<GameObject>();
 
     public static EnemySpawner Instance;
@@ -24,7 +26,9 @@ public class EnemySpawner : MonoBehaviour
         Instance = this;
     }
 
-    public void Setup(int maxEnemies, int minEnemies, float minSpawnInterval, float maxSpawnInterval, ZoneType.Enemies[] enemies)
+    public void Setup(int maxEnemies, int minEnemies, float minSpawnInterval, float maxSpawnInterval, 
+                      ZoneType.Enemies[] enemies,
+                      HashSet<Vector3Int> obstaclePositions)
     {
         this.enemies = enemies;
         if (enemies.Length == 0) Debug.LogError("No EnemyTypeAsset found in Resources/EnemyTypes");
@@ -33,6 +37,8 @@ public class EnemySpawner : MonoBehaviour
         this.minEnemies = minEnemies;
         this.minSpawnInterval = minSpawnInterval;
         this.maxSpawnInterval = maxSpawnInterval;
+
+        this.obstaclePositions = obstaclePositions;
 
         StartSpawning();
     }

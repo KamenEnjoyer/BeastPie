@@ -34,7 +34,8 @@ public class ZoneClustersGeneration : MonoBehaviour
                 GeneratePerlinCluster(entry.minClusterRadius, 
                                    entry.maxClusterRadius,
                                    clusterPositions[clusterIndex],
-                                   occupiedPositions);
+                                   occupiedPositions,
+                                   false);
             }
         }
         foreach (var clusterIndex in clusterPositions)
@@ -84,9 +85,9 @@ public class ZoneClustersGeneration : MonoBehaviour
         }
     }
 
-    public void GenerateObstacleCluster(List<ObstacleType.TileEntry> tileEntries)
+    public HashSet<Vector3Int> GenerateObstacleCluster(List<ObstacleType.TileEntry> tileEntries)
     {
-        if (tileEntries == null || tileEntries.Count == 0) return;
+        if (tileEntries == null || tileEntries.Count == 0) return null;
 
         Dictionary<int, HashSet<Vector3Int>> clusterPositions = new();
         HashSet<Vector3Int> occupiedPositions = new();
@@ -99,7 +100,8 @@ public class ZoneClustersGeneration : MonoBehaviour
             GeneratePerlinCluster(entry.minClusterRadius,
                                    entry.maxClusterRadius,
                                    clusterPositions[clusterIndex],
-                                   occupiedPositions);
+                                   occupiedPositions,
+                                   true);
         }
 
         foreach (var clusterIndex in clusterPositions)
@@ -131,13 +133,15 @@ public class ZoneClustersGeneration : MonoBehaviour
             tilemapToPlace.GetComponent<CompositeCollider2D>().GenerateGeometry();
 
             Physics2D.SyncTransforms();
-
         }
+
+        return occupiedPositions;
     }
 
     public void GeneratePerlinCluster(int minClusterRadius, int maxClusterRadius,
                                     HashSet<Vector3Int> clusterPositions,
-                                    HashSet<Vector3Int> occupiedPositions)
+                                    HashSet<Vector3Int> occupiedPositions,
+                                    bool isObstacle)
     {
         float minRadiusCoef = 0.7f;
         float maxRadiusCoef = 1.15f;
@@ -162,6 +166,10 @@ public class ZoneClustersGeneration : MonoBehaviour
             {
                 if (x < minCell.x || x > maxCell.x ||
                     y < minCell.y || y > maxCell.y)
+                    continue;
+                if (isObstacle &&
+                    x < (minCell.x + maxCell.x)/2 + 2.5f && x > (minCell.x + maxCell.x)/2 - 2.5f &&
+                    y < (minCell.y + maxCell.y)/2 + 2.5f && y > (minCell.y + maxCell.y)/2 - 2.5f)
                     continue;
 
                 float distance = Vector2.Distance(

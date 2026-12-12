@@ -16,11 +16,14 @@ MonoBehaviour:
   zoneType: 0
   backgroundTileSet: {fileID: 11400000, guid: ef9d9428d281be841b1eaf5a4bda603f, type: 2}
   obstacles:
-  - {fileID: 11400000, guid: 7bed061da89619649b2a982605d471cd, type: 2}
-  - {fileID: 11400000, guid: b262f58780236e644a963ed1447e7656, type: 2}
-  - {fileID: 11400000, guid: 367edef15b7a01e4dac1f48a4c353491, type: 2}
-  minObstacles: 2
-  maxObstacles: 5
+  - obstacleType: {fileID: 11400000, guid: 7bed061da89619649b2a982605d471cd, type: 2}
+    spawnWeight: 1
+  - obstacleType: {fileID: 11400000, guid: b262f58780236e644a963ed1447e7656, type: 2}
+    spawnWeight: 3
+  - obstacleType: {fileID: 11400000, guid: 367edef15b7a01e4dac1f48a4c353491, type: 2}
+    spawnWeight: 6
+  minObstacles: 4
+  maxObstacles: 10
   mapPosition: {x: 0.5, y: 0.4}
   enemies:
   - enemyType: {fileID: 11400000, guid: 362fac2958879ad45aea23f8eb39669b, type: 2}

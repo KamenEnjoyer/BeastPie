@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ZoneLoading : MonoBehaviour
@@ -17,14 +18,16 @@ public class ZoneLoading : MonoBehaviour
         ZoneGeneration.Instance?.Generate(currentZone.backgroundTileSet);
 
         int rand = Random.Range(currentZone.minObstacles, currentZone.maxObstacles + 1);
-        ObstacleGeneration.Instance?.GenerateObstacles(currentZone.obstacles, rand < 0 ? 0 : rand);
+        HashSet<Vector3Int> obstaclePositions =
+            ObstacleGeneration.Instance?.GenerateObstacles(currentZone.obstacles, rand < 0 ? 0 : rand);
 
         EnemySpawner.Instance.Setup(
             currentZone.minEnemies,
             currentZone.maxEnemies,
             currentZone.maxEnemySpawnInterval,
             currentZone.minEnemySpawnInterval,
-            currentZone.enemies
+            currentZone.enemies,
+            obstaclePositions
         );
     }
 }

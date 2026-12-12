@@ -10,6 +10,12 @@ public class ZoneType : ScriptableObject
         public EnemyTypeAsset enemyType;
         public float spawnChance;
     }
+    [Serializable]
+    public struct ObstacleEntry
+    {
+        public ObstacleType obstacleType;
+        public float spawnWeight;
+    }
 
     public string id;
 
@@ -19,7 +25,8 @@ public class ZoneType : ScriptableObject
     [Header("Mapping")]
     public ZoneBackgroundTiles backgroundTileSet;
 
-    public ObstacleType[] obstacles;
+    public ObstacleEntry[] obstacles;
+
     public int minObstacles = 0;
     [Min(0f)]
     public int maxObstacles = 5;

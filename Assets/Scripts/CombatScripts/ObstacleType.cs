@@ -48,9 +48,6 @@ public class ObstacleType : ScriptableObject
     public TileEntry clusterRuleTiles;
 
     [Header("Properties")]
-    public int spawnWeight = 1;
-
-
     public ObstacleBlocks blocks = ObstacleBlocks.All;
     public bool blocksProjectiles = true;
 }

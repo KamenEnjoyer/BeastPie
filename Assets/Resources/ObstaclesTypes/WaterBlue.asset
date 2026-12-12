@@ -36,6 +36,5 @@ MonoBehaviour:
     - {fileID: 11400000, guid: da2c11e36b5e11d41ab1deb01dd5f3bb, type: 2}
     minClusterRadius: 1
     maxClusterRadius: 3
-  spawnWeight: 1
   blocks: -1
   blocksProjectiles: 1

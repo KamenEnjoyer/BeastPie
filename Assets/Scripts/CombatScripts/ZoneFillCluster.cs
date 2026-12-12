@@ -228,8 +228,7 @@ public class ZoneFillCluster
 
     private bool IsSpriteInsideCluster(Vector2 center, float radius, CompositeCollider2D collider)
     {
-        // Reduce the checked radius to allow slight
-        // visible overlap beyond the cluster boundary.
+        // Reduce the checked radius to allow slight visible overlap beyond the cluster boundary.
         radius = Mathf.Max(0f, radius - allowedOverlap);
 
         // Center must be inside.

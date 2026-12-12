@@ -2,13 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using static ZoneType;
 
 public class ObstacleGeneration : MonoBehaviour
 {
     [SerializeField] private Tilemap obstaclesTilemap;
     [SerializeField] private Transform obstaclesParent;
-
-    private readonly List<GameObject> spawnedObjects = new();
 
     public static ObstacleGeneration Instance;
     private void Awake()
@@ -16,44 +15,43 @@ public class ObstacleGeneration : MonoBehaviour
         Instance = this;
     }
 
-    public void GenerateObstacles(ObstacleType[] obstacleTypes, int count)
+    public HashSet<Vector3Int> GenerateObstacles(ObstacleEntry[] obstacles, int count)
     {
         float totalWeight = 0;
-        for (int i = 0; i < obstacleTypes.Length; i++)
+        for (int i = 0; i < obstacles.Length; i++)
         {
-            totalWeight += obstacleTypes[i].spawnWeight;
+            totalWeight += obstacles[i].spawnWeight;
         }
-
+        
         List<ObstacleType> choosenObstacles = new();
         for (int i = 0; i < count; i++)
         {
-            ObstacleType type = ChooseObstacle(obstacleTypes, totalWeight);
-            choosenObstacles.Add(type);
+            ObstacleEntry entry = ChooseObstacle(obstacles, totalWeight);
+            choosenObstacles.Add(entry.obstacleType);
         }
-        choosenObstacles = choosenObstacles.OrderBy(x => x.generationType == ObstacleType.GenerationType.Cluster ? 0 : 1).ToList();
+        List<ObstacleType.TileEntry> clusterObstacles = choosenObstacles
+            .Where(x => x.generationType == ObstacleType.GenerationType.Cluster)
+            .Select(x => x.clusterRuleTiles)
+            .ToList();
+        List<ObstacleType> objectObstacles = choosenObstacles
+            .Where(x => x.generationType == ObstacleType.GenerationType.Object)
+            .ToList();
 
-        List<ObstacleType.TileEntry> clustersToGenerate = new();
-        foreach (var type in choosenObstacles)
+        HashSet<Vector3Int> occupiedPositions = ZoneClustersGeneration.Instance.GenerateObstacleCluster(clusterObstacles);
+        Debug.Log($"Occupied positions after cluster generation: {occupiedPositions.Count}");
+        foreach (var entry in objectObstacles)
         {
-            Debug.Log($"Generating obstacle: {type.name}, GenerationType: {type.generationType}");
-            if (type.generationType == ObstacleType.GenerationType.Cluster)
+            bool success = GenerateObjects(entry.prefab, entry.footprint, occupiedPositions);
+            if (!success)
             {
-                clustersToGenerate.Add(type.clusterRuleTiles);
-            }
-            else if (type.generationType == ObstacleType.GenerationType.Object)
-            {
-                bool success = GenerateObjects(type.prefab, type.footprint);
-                if (!success)
-                {
-                    Debug.LogWarning($"Failed to generate object {type.prefab.name}.");
-                }
+                Debug.LogWarning($"Failed to place obstacle: {entry.name}");
             }
         }
 
-        ZoneClustersGeneration.Instance.GenerateObstacleCluster(clustersToGenerate);
+        return occupiedPositions;
     }
 
-    private ObstacleType ChooseObstacle(ObstacleType[] candidates, float totalWeight)
+    private ObstacleEntry ChooseObstacle(ObstacleEntry[] candidates, float totalWeight)
     {
         float roll = Random.value * totalWeight;
 
@@ -67,30 +65,24 @@ public class ObstacleGeneration : MonoBehaviour
         return candidates[candidates.Length - 1];
     }
 
-
-    private bool GenerateObjects(GameObject obstPref, Vector2Int footprint)
+    private bool GenerateObjects(GameObject obstPref, Vector2Int footprint, 
+                                HashSet<Vector3Int> occupiedPositions)
     {
-        for (int i = obstaclesParent.childCount - 1; i >= 0; i--)
-        {
-            Destroy(obstaclesParent.GetChild(i).gameObject);
-        }
-
-        HashSet<Vector3Int> occupiedCells = new();
-
         Vector3Int minCell = ZoneGeneration.Instance.GetCellBounds()[0];
         Vector3Int maxCell = ZoneGeneration.Instance.GetCellBounds()[1];
-        int x = Random.Range(
-            minCell.x,
-            maxCell.x - footprint.x + 2
-        );
-        int y = Random.Range(
-            minCell.y,
-            maxCell.y - footprint.y + 2
-        );
+        int x = (maxCell.x + minCell.x) / 2;
+        int y = (maxCell.y + minCell.y) / 2;
+
+        while (x < (maxCell.x + minCell.x)/2 + 2.5f && x > (maxCell.x + minCell.x)/2 - 2.5f &&
+               y < (maxCell.y + minCell.y)/2 + 2.5f && y > (maxCell.y + minCell.y)/2 - 2.5f)
+        {
+            x = Random.Range(minCell.x, maxCell.x - footprint.x + 2);
+            y = Random.Range(minCell.y, maxCell.y - footprint.y + 2);
+        }
 
         Vector3Int anchorCell = new Vector3Int(x, y, 0);
 
-        if (!IsAreaAvailable(anchorCell, footprint, occupiedCells))
+        if (!IsAreaAvailable(anchorCell, footprint, occupiedPositions))
         {
             return false;
         }
@@ -103,7 +95,7 @@ public class ObstacleGeneration : MonoBehaviour
         {
             for (int offsetY = 0; offsetY < footprint.y; offsetY++)
             {
-                occupiedCells.Add(new Vector3Int(x + offsetX, y + offsetY, 0));
+                occupiedPositions.Add(new Vector3Int(x + offsetX, y + offsetY, 0));
             }
         }
         return true;
@@ -121,16 +113,12 @@ public class ObstacleGeneration : MonoBehaviour
                     0
                 );
 
-                // Проверяем, занята ли клетка другим объектом.
                 if (occupiedCells.Contains(cell)) return false;
 
-                // Получаем мировую позицию клетки.
                 Vector3 worldPosition = obstaclesTilemap.GetCellCenterWorld(cell);
 
-                // Переводим её в координаты Tilemap кластеров.
                 Vector3Int clusterCell = obstaclesTilemap.WorldToCell(worldPosition);
 
-                // Проверяем наличие кластера.
                 if (obstaclesTilemap.HasTile(clusterCell)) return false;
             }
         }
